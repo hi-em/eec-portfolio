@@ -1267,7 +1267,9 @@
   /* SECTION RHYTHM, mirroring --cv-gap-section on the screen page: the gap
      between sections must clearly out-measure the gap between entries or the
      headers end up carrying section separation alone. */
-  margin: 4mm 0 1.4mm;
+  /* 4mm 0 1.4mm until 2026-12-04; opened at the clarity pass, see the rhythm
+     note on `.pr-ats p` below. */
+  margin: 4.9mm 0 1.7mm;
   padding-top: 1.4mm;
   /* THE ONE ACCENT (the CV pass, 2026-07-27). Red on the section RULE, the
      same rule under every section. This is an accent, not a category: a
@@ -1290,11 +1292,26 @@
   vertical-align: -0.12em;
   margin-right: 1.4mm;
 }
+/* ONE RHYTHM (the clarity pass, 2026-12-04, her pick "C" off three real
+   printed proofs). Until now this was line-height 1.26 with 0.6mm under every
+   paragraph, which gave the page TWO pitches: 12.5pt between two separate
+   bullets, 10.8pt between the two lines of a WRAPPED one. So the wrapped lines
+   (The Lungs, all four skills rows, the writing line) sat visibly tighter than
+   everything around them, and the link hairline under "The Lungs" touched the
+   ascenders of the line below it. She pointed at exactly that spot.
+   The fix moves the space from UNDER the paragraph INTO the line: 1.4 leading
+   with 0.18mm under it is 12.0pt inside a wrap and 12.5pt between bullets, so
+   a single-line bullet sits where it always did and only the wraps open up.
+   The page had 41pt spare at the foot after the 2022 entry left. This spends
+   12pt of it; the section and entry gaps (h2 above, .pr-entry below) spend
+   another 22pt BETWEEN blocks, which is where a scanning eye wants the air.
+   Measured after: one page, 49 lines, 6pt spare. ⚠ That is the whole margin:
+   a new printed line no longer fits without giving some of this back. */
 .pr-ats p,
 .pr-ats li {
   font-size: 8.6pt;
-  line-height: 1.26;
-  margin: 0 0 0.6mm;
+  line-height: 1.4;
+  margin: 0 0 0.18mm;
 }
 /* LEAD, the same step as .cv-lead on screen: the summary sits above body size
    so the most important line on the page is not set identically to the least. */
@@ -1346,7 +1363,7 @@
    bullet of one entry sat too close to the next entry's title, so a reader
    scanning for the next role had to re-find the boundary. */
 .pr-ats .pr-entry + .pr-entry {
-  margin-top: 2.8mm;
+  margin-top: 3.4mm; /* 2.8mm until 2026-12-04 (the clarity pass, option C) */
 }
 /* THE CONTACT LINE fills the measure (her audit). text-align-last justifies
    the single line so the four items span edge to edge instead of trailing off

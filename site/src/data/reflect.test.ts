@@ -74,7 +74,11 @@ const RECONCILE: Record<string, { cv: string | null; map: string; why?: string }
   'huddle-award': { cv: 'The Huddle', map: 'The Huddle' },
   'mars-top50': { cv: 'Marsception', map: 'Marsception' },
   tamayouz: { cv: 'Tamayouz', map: 'Tamayouz' },
-  cemetery: { cv: 'Cemetery Challenge', map: 'Cemetery Challenge' },
+  cemetery: {
+    cv: null,
+    map: 'Cemetery Challenge',
+    why: 'cut from the CV at her call (2026-12-04, the clarity pass): the 2022 entry that produced The Encounter left the page, and an award line naming a project the CV no longer names would point at nothing; the map and the /work page keep it',
+  },
 }
 
 const CV_TEXT = [

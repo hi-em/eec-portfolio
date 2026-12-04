@@ -15,6 +15,11 @@
 // SELECTED WORK section and no line is said twice. FOCUS is now a summary
 // under the header rather than an italic tagline: it is the line a six-second
 // scan actually reads.
+//
+// THE CLARITY PASS (2026-12-04). The order above was TESTED AND KEPT: the page
+// was printed both ways (Experience first, Education first, same content) and
+// she ruled for Education first off the two proofs. The reasons live in
+// data/cv.ts; render-pdfs.mjs still asserts this order.
 import { Fragment, type ReactNode } from 'react'
 import {
   EDUCATION,
@@ -24,7 +29,6 @@ import {
   WRITING_PARTS,
   LANGUAGES,
   FOCUS,
-  FOCUS_NOBREAK,
   splitProjectLink,
 } from '../data/cv'
 import type { CvEntry } from '../data/cv'
@@ -85,18 +89,10 @@ function Sec({ name, children }: { name: CvSection; children: string }) {
   )
 }
 
-// The summary, with its one unbreakable phrase held together. The text layer
-// is unchanged: a nowrap span emits the same characters in the same order.
-function Lead() {
-  const [before, after] = FOCUS.split(FOCUS_NOBREAK)
-  return (
-    <>
-      {before}
-      <span style={{ whiteSpace: 'nowrap' }}>{FOCUS_NOBREAK}</span>
-      {after}
-    </>
-  )
-}
+// (The summary used to be assembled by a Lead() helper that held one phrase,
+// "AI-assisted, of course.", in a nowrap span. The phrase left the summary at
+// the clarity pass, 2026-12-04, so the summary is plain text again and wraps
+// wherever the measure puts it.)
 
 // One record. Bullets are marked with a chevron (her pick): every bullet is
 // written to fit ONE printed line, so the marker never has to align a wrap.
@@ -158,7 +154,7 @@ export function CvSheet() {
             in the body face, not italic: it is a paragraph that argues, not a
             tagline that decorates. */}
         <p className="pr-lead" style={{ margin: '2mm 0 0' }}>
-          <Lead />
+          {FOCUS}
         </p>
         {/* THE ROW THAT MOST NEEDED IT. Four addresses, each now the thing it
             names: the email opens a composer, the other three open in a
@@ -172,6 +168,8 @@ export function CvSheet() {
           <CvLink href={SITE_ORIGIN}>emiliechidiac.com</CvLink>
         </p>
 
+        {/* EDUCATION STILL LEADS (her ruling 2026-12-04, taken off two real
+            printed proofs, one in each order). */}
         <Sec name="education">EDUCATION</Sec>
         {EDUCATION.map(e => (
           <Record key={e.title} {...e} />

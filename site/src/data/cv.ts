@@ -18,7 +18,8 @@
 //    one arrives with its context already attached. Her call, and it also let
 //    the six newer projects (Homage, Encounter, Falcon, and the explorations)
 //    onto the CV at no structural cost.
-// 2. EDUCATION LEADS. Her call. Eye-tracking research puts the highest-
+// 2. EDUCATION LEADS (tested against Experience-first on 2026-12-04 and KEPT,
+//    see THE CLARITY PASS below). Her call. Eye-tracking research puts the highest-
 //    attention slot right after the name, and her most recent role is the one
 //    whose project work cannot be disclosed; MaCAD + the 2026 award belong
 //    there instead.
@@ -55,6 +56,40 @@
 // current job, so the role appears and its project work does not. (REVERSED
 // ON THE SITE by Emilie, 2026-09-27: Tideline and Codependent now live on
 // /work; REVERSED ON THE CV too by ruling 99, 2026-09-30: bullet 1 names both.)
+//
+// THE CLARITY PASS (2026-12-04, her rulings, one decision at a time, each shown
+// to her as before and after). Her brief: fewer words, one direction, a page a
+// stranger understands. What changed, and which earlier ruling each one
+// reverses:
+//
+// 1. EDUCATION STILL LEADS, and now for a different reason. Experience-first
+//    was proposed, approved on a drawing, built, and printed beside the
+//    Education-first page with the same content; off the two real proofs she
+//    kept Education first. Her reason (the old one, an undisclosable current
+//    job, expired on 2026-09-30): the first lines under the name are the ones
+//    a reader can CLICK into live prototypes (Sensi, lEgoarCh, NeuroSpace).
+//    Do not re-propose the swap without something new to show her.
+// 2. THE SUMMARY IS REWRITTEN in her own words from the same day ("whether it
+//    is a space or an interface, I still work with tech and minds"). ⚠ This
+//    retires her two signed sentences ("AI-assisted, of course. The judgment
+//    about what they get wrong is mine.") and the 2026-08-26 ruling that put
+//    LLM agents and evals in the lead; both words still print in the Sensi
+//    line and the AI skills row. The nowrap phrase went with them.
+// 3. ONE ENTRY LEFT, and its award with it: Architectural Designer, Jan - Aug
+//    2022, and the 2022 competition line. Her rule for this pass: nothing else
+//    is removed, because the page has to stand alone for a reader who sees
+//    nothing but the page. The map keeps the award (reflect.test.ts says why).
+// 4. THREE WORD SWAPS, all measured on the printed sheet: the AI row, the
+//    Domain row, and "KPI dashboard" on The Lungs. The WORDS of the Dynamic
+//    Solution block are untouched at her call: they already read fine to her.
+// 5. THE FIRST BULLET IS THE ONE MOST READ (her point), so three blocks were
+//    re-ordered without changing a string: the Dynamic Solution lines follow
+//    the summary's verbs (find, prototype, built), the research line leads the
+//    self-employed entry, and the Domain row sits second in SKILLS. The MaCAD
+//    block already led with Sensi and stayed as it was.
+// 6. THE PRINTED PAGE BREATHES: the four lines the cut freed were spent on
+//    rhythm, not on new words (print.css, "ONE RHYTHM"). The page is full
+//    again, so any new line has to be paid for.
 
 // One record entry. `projects` is the in-place project line added at the CV
 // pass: optional, because Dynamic Solution (the current job) cannot name its
@@ -150,7 +185,9 @@ export const EDUCATION: CvEntry[] = [
       // clash detection between teams" (the spine: one timeline per team, so
       // the overlaps show before they collide). The public page left the line.
       // THE FINAL PASS (2026-10-03, her yes): "Collaborating" (six of nine postings ask for collaboration).
-      'The Lungs, the platform a three-team studio ran on for ten weeks. Collaborating in a data team of three, built its UX, timelines for management and cross-team clash detection, KPI map, stress-test game and tour, on PostgreSQL.',
+      // THE CLARITY PASS (2026-12-04, her yes): "KPI dashboard", the word its own /work page uses and the one a
+      // reader outside architecture knows. Still two printed lines (measured).
+      'The Lungs, the platform a three-team studio ran on for ten weeks. Collaborating in a data team of three, built its UX, timelines for management and cross-team clash detection, KPI dashboard, stress-test game and tour, on PostgreSQL.',
       // THE SWEEP (2026-08-19, her ruling): the input is a TEXT prompt, not
       // images (the renders are the pipeline's intermediate), and "catalog"
       // takes the US spelling the spine already uses. 2026-09-28: her part
@@ -214,11 +251,41 @@ export const EXPERIENCE: CvEntry[] = [
       // bridge, feasibility. Each was measured at ONE printed line on the real
       // sheet before she picked it. "parametric design" is spelled WHOLE on
       // purpose: the build's keyword check reads literal strings.
+      // ⚠ THE ORDER OF THIS BLOCK (the clarity pass, 2026-12-04, her yes to a
+      // before-and-after table). The first bullet under a role is the one most
+      // read, so the six lines now follow the summary's own three verbs: FIND
+      // the problem (the clients line), PROTOTYPE an answer (software, then the
+      // AI workflows), then WHAT GOT BUILT (the two installations and the
+      // parametric craft). No string changed, only its place. This REVERSES
+      // the "AND LEAD" half of ruling 99 below: the installations are still
+      // named and still linked, on lines 4 and 5 instead of 1 and 2. That cost
+      // was put to her before she said yes.
+      // 2026-10-02: "strategy" is claimed at her confirmation; "presentations"
+      // and "stakeholders" replace "decks presented to clients and leadership".
+      // THE FINAL PASS (2026-10-03, her yes): "problem-solving" (LEGO, PLP, Laing O'Rourke, Anthropic) and "clients"
+      // (Arcadis) join; "feasibility" and "tool evaluations" paid for them.
+      'Bridge design and engineering: problem-solving, strategy studies, R&D presentations to clients and stakeholders.',
+      // Unity is on the line at her confirmation (she builds the headset
+      // prototypes in it); React and Three.js are the web half.
+      // UNREAL joins (ruling 99): she built the client VR walkthroughs of both
+      // installations in it. Paid for by "and test them with" -> "tested with".
+      // 2026-10-02: "Develop software" leads (the page said neither word);
+      // "AI-assisted" left this line. (It printed in the lead until
+      // 2026-12-04; it now prints nowhere, and "AI-augmented" below carries it.)
+      'Develop software prototypes (event apps, brand games, VR) in React, Three.js, Unity and Unreal, user-tested on site.',
+      // "AI-augmented design workflows" is a Tier 1 bank phrase (2026-09-30).
+      // ⚠ 2026-10-02 (her pick): "design" left that phrase to seat "visual
+      // communication", and "own" became "take ownership of", the noun both
+      // postings use.
+      // THE FOSTER PASS (2026-10-03, her yes): "visualisation" (UK spelling, the DSA's) replaces imagery; "decks" paid for it.
+      'Build AI-augmented workflows for visual communication (visualisation, video); take ownership of the quality bar.',
       // THE TWO BUILT INSTALLATIONS ARE NAMED, AND LEAD (ruling 99, built
       // 2026-09-30, her call to give each its own linked line with production
       // numbers from her facts). This REVERSES her 16 Sep pick, which carried
       // neither the count nor the names. Names lead like the SOMA entry's, so
       // splitProjectLink makes each one the door to its /work page.
+      // (They no longer lead the BLOCK since 2026-12-04, see the note above;
+      // each name still leads its own LINE, which is what the link needs.)
       // "simplified in VR reviews to cut cost" is her account of the Unreal walkthrough (2026-09-30).
       // THE FOSTER PASS (2026-10-03, her yes): "geometry-driven" is the DSA's word for the attractor definition; "reviews" paid for it.
       'Tideline, 60 mirrored fins hiding a Lincoln: geometry-driven definition, 62 nested parts, simplified in VR to cut cost.',
@@ -235,24 +302,6 @@ export const EXPERIENCE: CvEntry[] = [
       // THE FOSTER PASS (2026-10-03, her yes): "modelling" (the DSA sits in Specialist Modelling) and "digital fabrication"
       // join; "parametric design" stays whole (a must-hit). "option studies" and "files" paid for them.
       'Lead parametric design and modelling in Grasshopper and Kangaroo: form-finding simulation, digital fabrication.',
-      // "AI-augmented design workflows" is a Tier 1 bank phrase (2026-09-30).
-      // ⚠ 2026-10-02 (her pick): "design" left that phrase to seat "visual
-      // communication", and "own" became "take ownership of", the noun both
-      // postings use.
-      // THE FOSTER PASS (2026-10-03, her yes): "visualisation" (UK spelling, the DSA's) replaces imagery; "decks" paid for it.
-      'Build AI-augmented workflows for visual communication (visualisation, video); take ownership of the quality bar.',
-      // Unity is on the line at her confirmation (she builds the headset
-      // prototypes in it); React and Three.js are the web half.
-      // UNREAL joins (ruling 99): she built the client VR walkthroughs of both
-      // installations in it. Paid for by "and test them with" -> "tested with".
-      // 2026-10-02: "Develop software" leads (the page said neither word);
-      // "AI-assisted" left this line and still prints in the lead.
-      'Develop software prototypes (event apps, brand games, VR) in React, Three.js, Unity and Unreal, user-tested on site.',
-      // 2026-10-02: "strategy" is claimed at her confirmation; "presentations"
-      // and "stakeholders" replace "decks presented to clients and leadership".
-      // THE FINAL PASS (2026-10-03, her yes): "problem-solving" (LEGO, PLP, Laing O'Rourke, Anthropic) and "clients"
-      // (Arcadis) join; "feasibility" and "tool evaluations" paid for them.
-      'Bridge design and engineering: problem-solving, strategy studies, R&D presentations to clients and stakeholders.',
     ],
   },
   {
@@ -287,6 +336,20 @@ export const EXPERIENCE: CvEntry[] = [
     title: 'Computational Designer',
     org: 'Self-employed',
     projects: [
+      // THE RESEARCH LINE LEADS (the clarity pass, 2026-12-04, her yes): it is
+      // the thread the summary opens on, technology and minds, and the first
+      // bullet is the one most read. The design system follows it.
+      // Workshops dropped: she ATTENDS them, and attending a workshop is not a
+      // self-employed activity. Only the research claim survives.
+      // HER OWN WORDING (2026-09-16, the website session): she noticed the CV
+      // never said neuroarchitecture plainly, asked for the essays as the proof
+      // of research, and wrote this line herself from two drafted mixes.
+      // "tech" is her word. Measured at one printed line before it went in.
+      // ⚠ 2026-10-02: her own line, reworded with her yes: "trends" and
+      // "diagrams" join, "written up in" became a colon. "tech" stays hers.
+      // THE FINAL PASS (2026-10-03, her yes): "AI ethics" replaces "computational design" (still in the degree title);
+      // the proof is her essays on scoring people (T-106 comfort, T-118 when the tool scores people).
+      'Ongoing research in neuroarchitecture, AI ethics and emerging tech trends: essays, diagrams and tools.',
       // RINGS OF MARS LEFT THIS BLOCK (the website session, 2026-09-16): the
       // one-page sheet had 6.8px of slack, the new Geometry and BIM skills
       // row costs one line, and the checklist named this line as the one to
@@ -300,39 +363,14 @@ export const EXPERIENCE: CvEntry[] = [
       // 2026-10-02 (her ruling): "documented standards" and "maintained" join;
       // the spec and the token file are the documents.
       "Pen Table, this portfolio's design system: documented standards, one maintained token set for site, book and cards.",
-      // Workshops dropped: she ATTENDS them, and attending a workshop is not a
-      // self-employed activity. Only the research claim survives.
-      // HER OWN WORDING (2026-09-16, the website session): she noticed the CV
-      // never said neuroarchitecture plainly, asked for the essays as the proof
-      // of research, and wrote this line herself from two drafted mixes.
-      // "tech" is her word. Measured at one printed line before it went in.
-      // ⚠ 2026-10-02: her own line, reworded with her yes: "trends" and
-      // "diagrams" join, "written up in" became a colon. "tech" stays hers.
-      // THE FINAL PASS (2026-10-03, her yes): "AI ethics" replaces "computational design" (still in the degree title);
-      // the proof is her essays on scoring people (T-106 comfort, T-118 when the tool scores people).
-      'Ongoing research in neuroarchitecture, AI ethics and emerging tech trends: essays, diagrams and tools.',
     ],
   },
-  {
-    // Title aligned to Emilie's LinkedIn + the project pages (S2 ruling,
-    // confirmed at the design audit 2026-07-19): "Architectural Designer",
-    // not "Intern". MONTH + YEAR on every experience entry (her audit
-    // 2026-07-27): mixing "Aug 2024 - Present" with a bare "2022" read as an
-    // inconsistency, and it also costs a parser its tenure precision.
-    dates: 'Jan 2022 - Aug 2022',
-    title: 'Architectural Designer',
-    org: 'Jemma Chidiac Architects, Beirut',
-    // EXACTLY TWO LINES at her request. The casualty: "research for the
-    // Abdullatif Al Fozan Award on mosque architecture", which was the third
-    // strand and is now gone. Raised with her rather than dropped silently.
-    projects: [
-      // Aligned DOWN at the sweep (2026-08-19, her ruling): the project master
-      // says "concept support" and she ruled the CV was overstating.
-      'The Encounter, an Anfeh cemetery in planted tomb terraces: concept support, landscape and tomb details. Finalist.',
-      // "early-stage concept" replaces "from the first sketch" (her pick, 2026-10-02).
-      'Falcon Square, an Al Khobar monument: takeoff lines mirrored into a steel falcon; led the early-stage concept.',
-    ],
-  },
+  // ARCHITECTURAL DESIGNER, Jemma Chidiac Architects, Beirut (Jan - Aug 2022)
+  // was CUT at her call (the clarity pass, 2026-12-04): the oldest entry left,
+  // an eight-month student-era role, and the only thing she agreed to remove at
+  // that pass. Its two lines (The Encounter, Falcon Square) left with it, and
+  // so did the 2022 competition line in AWARDS and both CV_PROJECT_LINKS keys.
+  // Both projects keep their /work pages; the map keeps the award.
   // RESEARCH ASSISTANT, LAU XR Lab (Sep 2021 - Jan 2023) was CUT at her call
   // (the book swap v2, 2026-09-30): the oldest entry, its AR/VR now proven by
   // the current job, and its two lines paid for the named installations above.
@@ -375,8 +413,8 @@ export const CV_PROJECT_LINKS: Record<string, string> = {
   // the four tower names the bullet lists.
   'Verve City Walk': 'soma',
   // 'Rings of Mars: Ring 4000' -> 'mars' retired with its bullet (2026-09-16).
-  'The Encounter': 'encounter',
-  'Falcon Square': 'falcon',
+  // 'The Encounter' -> 'encounter' and 'Falcon Square' -> 'falcon' retired with
+  // their entry (2026-12-04).
 }
 
 // Longest key first, so "The Homage" can never be shadowed by a shorter key
@@ -449,10 +487,10 @@ export const AWARDS = [
     // ruled for entries. The claim ceiling is untouched: Top 100, never won.
     text: 'Tamayouz Excellence Award: Top 100 graduation projects of 2023, from 422 entries (The Homage)',
   },
-  {
-    year: '2022',
-    text: 'Ctrl Act Design, The Cemetery Challenge: shortlisted finalist (The Encounter)',
-  },
+  // "2022 · Ctrl Act Design, The Cemetery Challenge: shortlisted finalist (The
+  // Encounter)" left with the 2022 entry that produced it (her call,
+  // 2026-12-04): an award line naming a project the page no longer names would
+  // point at nothing.
 ]
 
 // The four §9 tier groups, plus two added at the CV pass. Every item is carried
@@ -467,6 +505,13 @@ export const AWARDS = [
 // positives): only "design automation" lost its home, so it moved into AI
 // WORKFLOWS below.
 export const SKILLS = [
+  // ROW ORDER (the clarity pass, 2026-12-04, her yes): AI workflows, Domain,
+  // Ships with, Architectural geometry and BIM. Domain moved up from fourth
+  // because it now holds the words the page is read for first (discovery,
+  // solution design, dashboards); the geometry tools moved down knowingly,
+  // since two jobs above already name Rhino and Grasshopper. The rows were
+  // moved whole: every older comment inside them still describes its own row,
+  // though a few say "the row above" or "below" about the OLD order.
   {
     // Re-weighted 2026-07-27: AI-assisted development is table stakes now, so
     // this group leads with what still discriminates. "Prompt engineering"
@@ -493,53 +538,15 @@ export const SKILLS = [
     // ⚠ This REVERSES pick P1b above: Cursor leaves the page, and Claude Code
     // leaves this row because the NeuroSpace line already names it. Dropping
     // Cursor alone wrapped the row to three lines (measured).
+    // THE CLARITY PASS (2026-12-04, her pick from two options): "proof of
+    // concept" joins rapid prototyping and "prototype to production" takes a
+    // seat, both true of Sensi (prototype, evals, deploy, live). What paid:
+    // Weights & Biases and the three tool names inside the GenAI brackets
+    // (FLUX, ComfyUI, ControlNet), her own choice of what could go; "LoRA
+    // fine-tuning" stays as the searchable one. ⚠ Those four names now print
+    // NOWHERE on the CV. Still two printed lines (measured).
     items:
-      'LLM agents (LangGraph) · machine learning · evals and benchmarking · GenAI pipelines (LoRA fine-tuning · FLUX · ComfyUI · ControlNet) · Weights & Biases · cloud AI inference · rapid prototyping · design automation',
-  },
-  {
-    // THE WEBSITE SESSION (2026-09-16, checklist item 1, her ruling): the
-    // geometry and BIM tools that were scattered across Ships with and the
-    // experience bullets now sit in ONE row, which is also what puts the word
-    // "geometry" on the page (it appeared zero times). Nothing here is new:
-    // every token was already on the sheet. Measured at one printed line.
-    // ⚠ TWO PRINTED LINES since 2026-10-02 (her ruling, cost shown to her: one
-    // of the page's two free lines). Grasshopper is glossed in the screened
-    // words for what it is (node-based programming, low-code), the Adobe suite
-    // returns (she uses it; it had appeared nowhere since PROFESSIONAL RECORD
-    // retired) and 3D printing joins (printed parts at every practice).
-    // Rhino Compute sits BEFORE Rhino.Inside now: in the old order the row
-    // broke between "Rhino" and "Compute", and the build's ATS check (the
-    // name must read with its space) failed on the wrapped text layer.
-    // THE FOSTER PASS (2026-10-03, her yes + her facts): the row is titled
-    // with the DSA's essential phrase, "Architectural geometry"; Python
-    // scripting (hers, in Rhino and Grasshopper) and CAD/CAM (AutoCAD, the
-    // CNC cut files) join. Still two printed lines.
-    group: 'Architectural geometry and BIM',
-    items:
-      'Rhino · Grasshopper (node-based programming, low-code, Python scripting) · Kangaroo · Rhino Compute · Rhino.Inside · Revit (LOD 300) · Speckle · CAD/CAM · Adobe Creative Suite · 3D printing',
-  },
-  {
-    // Speckle, Rhino.Inside and Rhino Compute moved UP to the Geometry and BIM
-    // row (2026-09-16); the room they left holds the production words the
-    // Sensi repo actually backs, checked that day: a Dockerfile at the root,
-    // seven pytest files under python/tests, SSE streaming in
-    // python/api/server.py. NO CI is written because the repo has no
-    // .github/workflows. JavaScript joins TypeScript (genai-legoarch is
-    // JavaScript; Foster's posting screens the literal word). WebGL sits
-    // beside Three.js. TAILWIND DROPPED at the 2026-07 audit: a CSS framework
-    // is the least-screened term in the row. Measured at one printed line.
-    // 2026-09-28 (her ruling): PostgreSQL (The Lungs: her DB-backed features)
-    // and Cloud Run (Sensi's host, her deploy) replace SSE streaming and
-    // WebGL; Vue stays; "Cloud Run" not "Google Cloud Run" so the row keeps
-    // one printed line.
-    // ⚠ THE FOSTER PASS (2026-10-03, her yes, cost shown: the page's LAST
-    // free line): HTML and CSS (her site, the Pen Table tokens) and WebGL
-    // (back beside Three.js) join, all desirable on the DSA. TWO printed lines.
-    // C# is NOT here: she did not claim it.
-    group: 'Ships with',
-    items:
-      // THE FINAL PASS (2026-10-03): REST APIs (Sensi's FastAPI server) and MCP (Sensi's stack) join; same two lines.
-      'Python · JavaScript · TypeScript · HTML · CSS · React · Vue · FastAPI · REST APIs · MCP · PostgreSQL · Docker · Cloud Run · pytest · Three.js · WebGL',
+      'LLM agents (LangGraph) · machine learning · evals and benchmarking · rapid prototyping and proof of concept · prototype to production · GenAI pipelines (LoRA fine-tuning) · cloud AI inference · design automation',
   },
   {
     // The vocabulary a hiring manager uses for this subject, plus the research
@@ -567,7 +574,55 @@ export const SKILLS = [
       // THE FINAL PASS (2026-10-03, her ruling: the base CV leans into human-centred evidence and neuroscience):
       // "human-centred design" and "neuroscience for architecture" take the seats of "human experience" and
       // "human-AI interaction". Still two printed lines (measured, 4px spare).
-      'design technology · built environment · product development · artificial intelligence · human-centred design · neuroscience for architecture · evidence-based design · occupant wellbeing · research design · demo and narrative',
+      // THE CLARITY PASS (2026-12-04, her yes): "discovery", "solution design" and "dashboards and user-facing
+      // visualisation" (her own phrase) take the seats of "built environment", "product development",
+      // "occupant wellbeing" and "demo and narrative". "design technology" stays first: it is a build must-hit.
+      'design technology · human-centred design · discovery · solution design · dashboards and user-facing visualisation · artificial intelligence · neuroscience for architecture · evidence-based design · research design',
+  },
+  {
+    // Speckle, Rhino.Inside and Rhino Compute moved UP to the Geometry and BIM
+    // row (2026-09-16); the room they left holds the production words the
+    // Sensi repo actually backs, checked that day: a Dockerfile at the root,
+    // seven pytest files under python/tests, SSE streaming in
+    // python/api/server.py. NO CI is written because the repo has no
+    // .github/workflows. JavaScript joins TypeScript (genai-legoarch is
+    // JavaScript; Foster's posting screens the literal word). WebGL sits
+    // beside Three.js. TAILWIND DROPPED at the 2026-07 audit: a CSS framework
+    // is the least-screened term in the row. Measured at one printed line.
+    // 2026-09-28 (her ruling): PostgreSQL (The Lungs: her DB-backed features)
+    // and Cloud Run (Sensi's host, her deploy) replace SSE streaming and
+    // WebGL; Vue stays; "Cloud Run" not "Google Cloud Run" so the row keeps
+    // one printed line.
+    // ⚠ THE FOSTER PASS (2026-10-03, her yes, cost shown: the page's LAST
+    // free line): HTML and CSS (her site, the Pen Table tokens) and WebGL
+    // (back beside Three.js) join, all desirable on the DSA. TWO printed lines.
+    // C# is NOT here: she did not claim it.
+    group: 'Ships with',
+    items:
+      // THE FINAL PASS (2026-10-03): REST APIs (Sensi's FastAPI server) and MCP (Sensi's stack) join; same two lines.
+      'Python · JavaScript · TypeScript · HTML · CSS · React · Vue · FastAPI · REST APIs · MCP · PostgreSQL · Docker · Cloud Run · pytest · Three.js · WebGL',
+  },
+  {
+    // THE WEBSITE SESSION (2026-09-16, checklist item 1, her ruling): the
+    // geometry and BIM tools that were scattered across Ships with and the
+    // experience bullets now sit in ONE row, which is also what puts the word
+    // "geometry" on the page (it appeared zero times). Nothing here is new:
+    // every token was already on the sheet. Measured at one printed line.
+    // ⚠ TWO PRINTED LINES since 2026-10-02 (her ruling, cost shown to her: one
+    // of the page's two free lines). Grasshopper is glossed in the screened
+    // words for what it is (node-based programming, low-code), the Adobe suite
+    // returns (she uses it; it had appeared nowhere since PROFESSIONAL RECORD
+    // retired) and 3D printing joins (printed parts at every practice).
+    // Rhino Compute sits BEFORE Rhino.Inside now: in the old order the row
+    // broke between "Rhino" and "Compute", and the build's ATS check (the
+    // name must read with its space) failed on the wrapped text layer.
+    // THE FOSTER PASS (2026-10-03, her yes + her facts): the row is titled
+    // with the DSA's essential phrase, "Architectural geometry"; Python
+    // scripting (hers, in Rhino and Grasshopper) and CAD/CAM (AutoCAD, the
+    // CNC cut files) join. Still two printed lines.
+    group: 'Architectural geometry and BIM',
+    items:
+      'Rhino · Grasshopper (node-based programming, low-code, Python scripting) · Kangaroo · Rhino Compute · Rhino.Inside · Revit (LOD 300) · Speckle · CAD/CAM · Adobe Creative Suite · 3D printing',
   },
 ]
 
@@ -667,12 +722,13 @@ export const CERTIFICATES = [
 // the table-stakes thing in two words so the actual claim can land.
 // "computational design" and "parametric design" are NOT here on purpose; they
 // live in the CRAFT row, which is what the build's keyword assertion reads.
-// The one phrase that must never split across lines: it is the joke, and a
-// joke broken in half is not one. Both renderers wrap this exact substring in
-// a nowrap span. A non-breaking space was tried first and FAILED, because the
+// (History, kept because the next edit will want it. Until 2026-12-04 this
+// summary carried one phrase that must never split across lines, "AI-assisted,
+// of course.", exported as FOCUS_NOBREAK and wrapped in a nowrap span by both
+// renderers; a non-breaking space had been tried first and FAILED, because the
 // hyphen in "AI-assisted" is itself a break opportunity and Chrome took it.
-export const FOCUS_NOBREAK = 'AI-assisted, of course.'
-
+// The phrase and the export left together at the clarity pass, below.)
+//
 // THE RECRUITER PASS (2026-08-26). The brief asked for this line to stop
 // opening with Rhino/Grasshopper so the research/AI identity could lead. It was
 // stress-tested at her instruction and the reorder was ARGUED DOWN: for her
@@ -682,8 +738,26 @@ export const FOCUS_NOBREAK = 'AI-assisted, of course.'
 // not order: the header's only AI content was a JOKE conceding that AI is table
 // stakes, so the top of the page claimed no AI capability at all. Her ruling:
 // the additive tweak. Both signed sentences are untouched, byte for byte.
+//
+// THE CLARITY PASS (2026-12-04, her pick from three drafted options, "the
+// thread"). ⚠ REPLACES the whole summary above, her two signed sentences
+// included, at her instruction: she wanted "more of a clarity voice" and fewer
+// words. The first sentence is built from her own answer that day ("whether
+// it's a space or an interface, I still work with tech and minds"); the second
+// is what she said people come to her for (making a messy idea clear, getting
+// a prototype working), in the order she ranked the work: understand, decide,
+// make. No tool is named here on purpose: Rhino and Grasshopper are evidenced
+// by two jobs and a skills row, LLM agents and evals by the Sensi line and the
+// AI row. The title string beside the name is unchanged.
+// Was: "I build tools in Rhino, Grasshopper and code that score how a space
+// works on the people inside it: LLM agents, and the evals that catch them.
+// AI-assisted, of course. The judgment about what they get wrong is mine."
+// SAME DAY, ONE WORD LATER: "design," joined the opening so it is word for word
+// the line the landing and the book already carry ("I work with design,
+// technology and minds."). One sentence now opens all three surfaces. Still
+// two printed lines (measured).
 export const FOCUS =
-  'I build tools in Rhino, Grasshopper and code that score how a space works on the people inside it: LLM agents, and the evals that catch them. AI-assisted, of course. The judgment about what they get wrong is mine.'
+  'I work with design, technology and minds: how a space, a tool or an interface works on the people who use it. I find the real problem, prototype an answer, and make it clear enough to use.'
 
 // THE STAMP IS DERIVED, NOT TYPED (2026-07-27). It used to be a hardcoded
 // string, which meant it was wrong the day after anyone forgot to bump it.

@@ -187,6 +187,8 @@ function assertCv(text) {
   // the CV pass (2026-07-27): education leads, skills moved above the awards,
   // and WRITING & RESEARCH joined. The screen page renders the same sequence.
   // CERTIFICATES left the CV at the same pass; the book still carries it.
+  // 2026-12-04 (the clarity pass): Experience-first was printed beside this
+  // order and she kept this one. Education still leads.
   const order = ['EDUCATION', 'EXPERIENCE', 'SKILLS', 'AWARDS & RECOGNITION', 'WRITING & RESEARCH']
   const idx = order.map(h => lines.findIndex(l => l === h))
   check(
@@ -253,7 +255,9 @@ const CV_CONTACT_TARGETS = [
 // CV on 2026-09-16 (the website session; the award line still names it).
 // 11 since 2026-09-30 (book swap v2): NeuroSpace joined the MaCAD block, and
 // Tideline + Codependent lead the Dynamic Solution entry.
-const CV_WORK_TARGETS = 11
+// 9 since 2026-12-04 (the clarity pass): The Encounter and Falcon Square left
+// with the 2022 entry that named them. 8 project bullets + the podcast.
+const CV_WORK_TARGETS = 9
 // Chrome normalises a bare origin to a trailing slash in the annotation URI,
 // so the two sides are compared without one.
 const trimSlash = (u) => u.replace(/\/$/, '')

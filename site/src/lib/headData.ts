@@ -43,8 +43,17 @@ export const SITE_NAME = 'Emilie El Chidiac'
 // The landing strings. index.html carries the same values statically (the
 // pre-JS first paint); lib/headData.test.ts asserts the two never drift.
 export const LANDING_TITLE = 'Emilie El Chidiac | Design Technologist'
+// RE-SIGNED 2026-12-04 (the clarity pass, her yes to a before-and-after
+// table). It read "Computational tools that model how architecture affects the
+// people inside it, and change the design before it's built." (signed
+// 2026-07-13). The same day the CV summary widened from a space to "a space, a
+// tool or an interface", and this is the line a search result and every shared
+// link print under her name, so the two could not keep describing different
+// subjects. The sentence keeps its shape and its second half; only the subject
+// widened. ⚠ "architecture" no longer appears in this description: put to her
+// as a possible small shift in what the page matches in search, and accepted.
 export const LANDING_DESCRIPTION =
-  "Computational tools that model how architecture affects the people inside it, and change the design before it's built."
+  "Tools and prototypes that model how a space, a tool or an interface affects the people who use it, and change the design before it's built."
 // THE FALLBACK CARD IS GENERATED NOW (Emilie, 2026-08-06: "and the main website
 // og cards as well"). It pointed at `public/og.png`, a file hand-made on
 // 2026-07-12 that no build touches: it could not follow a re-signed line, a
@@ -70,8 +79,10 @@ const PAGE_DESCRIPTIONS: Record<string, string> = {
     'Short essays by Emilie El Chidiac on neuroarchitecture, computational design, and behavior information modeling: the thinking behind the tools.',
   '/contact':
     'Get in touch with Emilie El Chidiac, Design Technologist: email, LinkedIn, GitHub, and the portfolio and CV as PDFs.',
+  // 2026-12-04: "AI-assisted tools" left this line the day "AI-assisted" left
+  // the CV it describes; "applied AI prototypes" is what the page now shows.
   '/cv':
-    'The CV of Emilie El Chidiac, Design Technologist: computational design, neuroarchitecture research, and AI-assisted tools. Download the PDF.',
+    'The CV of Emilie El Chidiac, Design Technologist: computational design, applied AI prototypes and neuroarchitecture research. Download the PDF.',
   // draftCopy: NEW at the rights pass (2026-07-30), unsigned. Says what the
   // page is for without pretending to be a legal document, and carries no
   // keyword freight: nobody is searching for this page, it just has to be

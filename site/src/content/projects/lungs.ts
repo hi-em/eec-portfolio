@@ -15,7 +15,13 @@ const lungs: ProjectMeta = {
   meta: 'MACAD STUDIO · DATA TEAM OF 3',
   where: 'IAAC · MACAD STUDIO',
   who: 'DATA TEAM OF 3',
-  myPart: 'ux, timeline, kpi map, stress-test game, guided tour',
+  // "kpi dashboard", not "kpi map" (2026-12-04, her yes): the CV line for this
+  // project says dashboard since the same day, and so does this sheet's own
+  // question. The figure captions keep "KPI map": that is the name of the view.
+  // ⚠ "guided tour" became "tour" to pay for it: the row is capped at 52
+  // characters (ledger.test.ts, the book's value column) and the longer word
+  // made it 58. "tour" is also what the CV line says. Flagged to her.
+  myPart: 'ux, timeline, kpi dashboard, stress-test game, tour',
   liveApp: true,
   award: 'STUDIO AWARD',
   dek: "The studio’s data was the architecture: a live app running a hyperbuilding designed to filter a city’s air.",

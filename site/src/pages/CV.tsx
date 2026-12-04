@@ -13,7 +13,6 @@ import {
   WRITING_PARTS,
   LANGUAGES,
   FOCUS,
-  FOCUS_NOBREAK,
   splitProjectLink,
 } from '../data/cv'
 import type { CvEntry } from '../data/cv'
@@ -29,6 +28,11 @@ const BASE = import.meta.env.BASE_URL
 // EDUCATION LEADS (her call). The 6-11 second scan spends most of itself just
 // under the name, and her most recent role is the one whose project work
 // cannot be disclosed, so MaCAD and the 2026 award take that slot instead.
+// TESTED AGAIN AND KEPT, 2026-12-04 (the clarity pass): the page was printed
+// with Experience first and with Education first, and she kept Education
+// first. Her reason is a new one and replaces the one above (that role's work
+// has been named on the page since 2026-09-30): the first lines under the name
+// are the ones a reader can CLICK into live prototypes. data/cv.ts has it.
 //
 // Projects are NAMED IN PLACE under the degree or role that produced them
 // (`projects` in data/cv.ts), so there is no SELECTED WORK section and nothing
@@ -213,6 +217,9 @@ function CvDownload() {
 //
 // The same five names the headings carry, in the same order as the print page:
 // nothing new is authored, this is a second door onto copy that already exists.
+// ⚠ THE ORDER HERE IS LOAD-BEARING: the scroll-spy below walks this list top
+// to bottom and keeps the LAST heading that has passed the band, so it must
+// match the order the sections render in.
 const CV_SECTIONS: { id: string; label: string }[] = [
   { id: 'education', label: 'Education' },
   { id: 'experience', label: 'Experience' },
@@ -346,11 +353,11 @@ export default function CV() {
             span the print page uses (PrintCV's Lead). The two surfaces agree
             on the RULE now, not on a pixel, so neither can strand the other
             again. */}
-        <p className="cv-lead mt-3 font-serif text-[var(--lang-ink)]">
-          {FOCUS.split(FOCUS_NOBREAK)[0] ?? ''}
-          <span className="whitespace-nowrap">{FOCUS_NOBREAK}</span>
-          {FOCUS.split(FOCUS_NOBREAK)[1] ?? ''}
-        </p>
+        {/* 2026-12-04 (the clarity pass, her ruling): the summary was rewritten
+            and the unbreakable phrase left it, so there is no nowrap span on
+            either surface any more. Both simply wrap at their own measure,
+            which is the rule above taken to its end. */}
+        <p className="cv-lead mt-3 font-serif text-[var(--lang-ink)]">{FOCUS}</p>
       </div>
 
       {/* ONE centred column, in the PDF's own order (the CV pass): Education
