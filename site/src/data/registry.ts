@@ -205,7 +205,7 @@ export const ENTRIES: RegistryEntry[] = [
     image: {
       slug: 'neurospace',
       name: 'compare-cover',
-      alt: 'The ordinary room against a rounded, open one: the variant form-finds live beside its control, the difference on the seam',
+      alt: 'The ordinary space against a rounded, open one: the variant form-finds live beside its control, the difference on the seam',
     },
     explore: { label: 'NEUROSPACE', nodeKind: 'project', order: 1 },
   },

@@ -29,7 +29,7 @@
 // inside a panel is a worse read than a page. /thoughts/:id stays a page.
 import { Suspense, lazy } from 'react'
 import { matchRoutes, useNavigate, useParams } from 'react-router-dom'
-import WorkOverlay from '../components/work/WorkOverlay'
+import ProjectCard from '../components/work/ProjectCard'
 import { getOpenedFrom } from '../lib/navIntent'
 import { travelTo } from '../lib/navIntent'
 import { workEntryById } from '../data/work'
@@ -85,7 +85,7 @@ export default function ShowcaseRoute() {
           the rails over the landing / thoughts / cv remounted the dialog and
           replayed the backdrop fade. Same rule both places now: the overlay
           resets its own per-project state on entry.id. */}
-      <WorkOverlay
+      <ProjectCard
         entry={entry}
         // BACK, not a navigate to /work. Going back returns them to the page
         // they opened it from, at the scroll position they left, which is the

@@ -449,7 +449,7 @@
     {
       "name": "compare-cover",
       "role": "gif",
-      "alt": "The ordinary room against a rounded, open one: the variant form-finds live beside its control, the difference on the seam",
+      "alt": "The ordinary space against a rounded, open one: the variant form-finds live beside its control, the difference on the seam",
       "aspect": 1.7778,
       "animated": true,
       "variants": [
@@ -480,7 +480,7 @@
     {
       "name": "form-finding",
       "role": "gallery",
-      "alt": "The room as one tensioned membrane, its cable net drawn: force density solves every node as the ceiling rises to 7.5 m",
+      "alt": "The space as one tensioned membrane, its cable net drawn: force density solves every node as the ceiling rises to 7.5 m",
       "aspect": 1.7778,
       "variants": [
         {
@@ -503,7 +503,7 @@
     {
       "name": "compare",
       "role": "gallery",
-      "alt": "Split screen: the control room beside the variant with a 4.2 m ceiling, the estimated difference, +13, on the seam",
+      "alt": "Split screen: the control space beside the variant with a 4.2 m ceiling, the estimated difference, +13, on the seam",
       "aspect": 1.7778,
       "variants": [
         {
@@ -618,7 +618,7 @@
     {
       "name": "the-form-finding",
       "role": "gallery",
-      "alt": "How the room finds its shape: the net, what is fixed, one node’s pulls cancelling, and the solve relaxing sweep by sweep",
+      "alt": "How the space finds its shape: the net, what is fixed, one node’s pulls cancelling, and the solve relaxing sweep by sweep",
       "aspect": 1.7778,
       "variants": [
         {
@@ -746,7 +746,7 @@
     {
       "name": "report-4",
       "role": "gallery",
-      "alt": "Report, page four: every logged room as a row, every dimension as a column, and the ledger of what each change did",
+      "alt": "Report, page four: every logged space as a row, every dimension as a column, and the ledger of what each change did",
       "aspect": 0.707,
       "variants": [
         {
@@ -764,7 +764,7 @@
     {
       "name": "grasshopper-version",
       "role": "gallery",
-      "alt": "The Grasshopper version: the first NeuroSpace’s landing, red room, score pages and pipeline, computed on a server since retired",
+      "alt": "The Grasshopper version: the first NeuroSpace’s landing, red space, score pages and pipeline, computed on a server since retired",
       "aspect": 1.7778,
       "variants": [
         {
@@ -787,7 +787,7 @@
     {
       "name": "demo-cover",
       "role": "gif",
-      "alt": "The red parametric room of the first NeuroSpace mid-morph as a slider drags, the NeuroScore answering live in the corner",
+      "alt": "The red parametric space of the first NeuroSpace mid-morph as a slider drags, the NeuroScore answering live in the corner",
       "screen": false,
       "aspect": 1.784,
       "animated": true,
@@ -819,7 +819,7 @@
     {
       "name": "landing",
       "role": "gallery",
-      "alt": "NeuroSpace landing page: enter the lab where sliders reshape a room and a live score estimates what it does to you",
+      "alt": "NeuroSpace landing page: enter the lab where sliders reshape a space and a live score estimates what it does to you",
       "screen": false,
       "aspect": 1.9192,
       "variants": [
@@ -843,7 +843,7 @@
     {
       "name": "view",
       "role": "gallery",
-      "alt": "The NeuroSpace lab in the browser: sliders reshape a parametric room while the live score answers back instantly",
+      "alt": "The NeuroSpace lab in the browser: sliders reshape a parametric space while the live score answers back instantly",
       "screen": false,
       "aspect": 1.8696,
       "variants": [
@@ -919,7 +919,7 @@
     {
       "name": "score-2",
       "role": "gallery",
-      "alt": "The report’s breakdown: contribution bars and a brain impact map behind the room’s estimated wellbeing score",
+      "alt": "The report’s breakdown: contribution bars and a brain impact map behind the space’s estimated wellbeing score",
       "screen": false,
       "aspect": 1.8873,
       "variants": [
@@ -1837,7 +1837,7 @@
     {
       "name": "render-1",
       "role": "hero",
-      "alt": "Aerial render of the Bab al-Luq block, the settled balloon roof filling the historic steel frame with color",
+      "alt": "Aerial render of the Bab al-Luq block, the settled balloon roof filling the historic iron frame with color",
       "aspect": 1.791,
       "variants": [
         {
@@ -1860,7 +1860,7 @@
     {
       "name": "exploded-layers",
       "role": "gallery",
-      "alt": "Exploded layer diagram of the pneumatic occupation: historic steel frame, spine tunnel, and the inflated balloon roof",
+      "alt": "Exploded layer diagram of the pneumatic occupation: historic iron frame, spine tunnel, and the inflated balloon roof",
       "aspect": 2,
       "variants": [
         {

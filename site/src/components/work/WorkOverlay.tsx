@@ -121,7 +121,7 @@ const STAGE_SIZES = '(max-width: 640px) 92vw, 480px'
 // One page per piece of media: the hero first, then every supporting frame.
 // Image pages open the gallery face; the video/live/audio heroes are their
 // own interactive surfaces and do not.
-type MediaPage =
+export type MediaPage =
   | { kind: 'video'; video: NonNullable<WorkEntry['heroVideo']> }
   | { kind: 'live'; cover: WorkPicture; live: NonNullable<WorkEntry['live']> }
   | { kind: 'audio'; audio: NonNullable<WorkEntry['audio']>; quote: NonNullable<WorkEntry['pullQuote']> }
@@ -146,7 +146,7 @@ function buildPages(entry: WorkEntry): { pages: MediaPage[]; images: WorkPicture
   return { pages, images }
 }
 
-function StageContent({ page, onZoom }: { page: MediaPage; onZoom: (imgIndex: number) => void }) {
+export function StageContent({ page, onZoom, autoStart = false }: { page: MediaPage; onZoom: (imgIndex: number) => void; autoStart?: boolean }) {
   if (page.kind === 'video') {
     // Videos ALWAYS show whole (Emilie, 2026-07-15: a demo never loses its
     // edges to the crop); at the stage's own 16:9 that means most fill it
@@ -157,6 +157,7 @@ function StageContent({ page, onZoom }: { page: MediaPage; onZoom: (imgIndex: nu
         name={page.video.name}
         ariaLabel={page.video.ariaLabel}
         fit="contain"
+        autoStart={autoStart}
       />
     )
   }

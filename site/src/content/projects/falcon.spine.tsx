@@ -6,6 +6,13 @@
 // face, the CV line, headData and the OG card all need it synchronously.
 import type { ProjectSpine } from './types'
 
+// THE AI-CHECK PASS (2026-12-06): cut to the card weight, the outcome ends on a fact, facts checked against the office’s public project page (the link in falcon.ts), the office’s competition texts and process stages (incoming/work/jemma-chidiac-office-work/round-about-chahine), and her own sketch sheets. Not yet signed: Emilie reviews later.
+// What changed: WHAT is untouched. WHY opens on the site, from the office’s
+// public page ("situated at the entrance of an air force base"), and loses the
+// line about a roundabout’s one job. HOW step one names what the sketch sheet
+// shows (jets, pitch angles of 3, 12.5 and 25 degrees); step three says the
+// landscape flat, from process stages 9 to 12. The outcome says the falcon was
+// not built and ends there.
 const spine: ProjectSpine = {
   alsoAnswers: [
     { q: 'What is MIDAN AL SAKR, the Falcon Square of Al Khobar?', beat: 'what' },
@@ -27,25 +34,24 @@ const spine: ProjectSpine = {
   ),
   why: (
     <>
-       Mirrored once, the drawings opened a
-      void; mirrored again, they closed into a falcon, the national bird carrying the national
-      script. A monument for a roundabout has one job, to be read at speed, and a takeoff line
-      is the fastest line there is.
+      The roundabout is at the entrance of an air force base, so the first drawings were of
+      aircraft. Mirrored once, they opened a void; mirrored again, they closed into a falcon, the
+      national bird with the national script on its wings.
     </>
   ),
   how: [
-    <>Sketch the aircraft in ink: takeoff pitches, primary and secondary control surfaces.</>,
+    <>Sketch jets in ink: takeoff pitch angles of 3, 12.5 and 25 degrees, then the control
+      surfaces.</>,
     <>Layer the takeoff traces at different angles, then fold the set over itself until no void
       is read.</>,
     <>Build the layered blades in Rhino SubD, thread the pierced calligraphy panels between
-      them, and <span style={{ whiteSpace: 'nowrap' }}>re-landscape</span> the roundabout so the
-      ground carries the bird.</>,
+      them, and <span style={{ whiteSpace: 'nowrap' }}>re-landscape</span> the roundabout from
+      the same lines.</>,
   ],
   outcome: (
     <>
-      The proposal shipped as the office&rsquo;s competition entry, made the finalists, and
-      lives on the practice&rsquo;s site. The falcon stayed on the drawing board, which is
-      where most competition monuments live; the sketches that started it are in the gallery.
+      The proposal shipped as the office&rsquo;s competition entry. The sketches that started it
+      are in the gallery. The falcon was not built.
     </>
   ),
 }

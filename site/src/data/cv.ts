@@ -199,7 +199,8 @@ export const EDUCATION: CvEntry[] = [
       // MaCAD line that shows geometry written in code. Verbs stay score, never
       // measure. Solo is her part whole.
       // Claude Code named as on the page (ruling 106); Three.js still prints in the Ships-with row.
-      'NeuroSpace, a live lab scoring how a room works on you. Solo, with Claude Code: force-density form-finding.',
+      // 2026-12-06 (her yes): "a room" became "a space", her rule for NeuroSpace on every surface.
+      'NeuroSpace, a live lab scoring how a space works on you. Solo, with Claude Code: force-density form-finding.',
     ],
   },
   {

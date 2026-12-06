@@ -6,6 +6,9 @@
 // face, the CV line, headData and the OG card all need it synchronously.
 import type { ProjectSpine } from './types'
 
+// THE AI-CHECK PASS (2026-12-06): cut to the card weight, the outcome ends on a fact, facts checked
+// against the IAAC blog post (the BLOG link in narkomfin.ts), content/blog-catalog.json and the
+// picture alts in site/src/data/images.json. Not yet signed: Emilie reviews later.
 const spine: ProjectSpine = {
   alsoAnswers: [
     { q: 'Can a machine tell what a room is for just from where it sits?', beat: 'how' },
@@ -15,41 +18,48 @@ const spine: ProjectSpine = {
   ],
   what: (
     <>
+      {/* "duplex" left the unit names: the blog gives Type K as a two-storey
+          duplex and Type F as a three-storey unit. */}
       The Narkomfin building (Ginzburg and Milinis, 1930) is the constructivist experiment in
-      communal living. We converted its Type K and Type F duplex units from Rhino geometry into
-      spatial graphs, grid sampling the plans, ray casting the connections, adding the stairs as
-      vertical links, then read the building through centrality, shortest paths and community
-      detection. A team of four: Charles Abi Chahine, Lakzhmy
-      Mari Zaro, María Sánchez Domínguez and me.
+      communal living. We converted its Type K and Type F units from Rhino geometry into spatial
+      graphs. A team of four: Charles Abi Chahine, Lakzhmy Mari Zaro, María Sánchez Domínguez
+      and me.
     </>
   ),
   why: (
     <>
       A floor plan shows you a corridor. The graph shows that every single path runs through it.
-      Reading a canonical building as data is a way to test whether the numbers can see what the
-      architecture is doing on purpose.
     </>
   ),
   how: [
     <>
-      Sample each level into a walkable grid from the Rhino model, ray casting for connections and
-      adding stairs as the vertical links.
+      {/* The blog: "We tried grid resolutions of 1.0, 0.5, and 0.2. The finest
+          resolution looked best but was too slow to run, so we settled on 0.5". */}
+      Sample each level into a grid and add the stairs as the vertical links. The finest of three
+      grid resolutions was too slow to run, so we worked at 0.5.
     </>,
     <>
       Read the graph: closeness and betweenness centrality, shortest paths and Louvain community
       detection over both unit types.
     </>,
     <>
-      Run a GraphSAGE room classifier pretrained on Swiss apartments across the building and
-      compare how each unit type reads.
+      {/* The blog: "a pretrained GraphSAGE-Pool model trained on the Modified
+          Swiss Dwellings dataset, 5,372 Swiss floor plans. The model sees only
+          zone type and connectivity". */}
+      Run a machine learning room classifier, GraphSAGE pretrained on 5,372 Swiss floor plans, on both unit types.
+      It sees only zone type and connectivity.
     </>,
   ],
   outcome: (
     <>
-      The communities land as vertical, corridor-bound slices, not rooms or floors. The team’s
-      classifier read the conventional Type F rooms at 91.3% but the communal Type K at only
-      67.9%, and the low number is the finding: the model telling you this building does not
-      follow the domestic rules, exactly as its architects intended.
+      {/* THE ENDING (2026-12-06, not yet signed): the two scores. The Type K
+          errors are the blog's count: "ten living rooms read as kitchens, nine
+          stairs as storerooms, six living rooms as corridors" (55 of 81
+          correct; Type F 210 of 230). */}
+      The communities land as vertical, corridor-bound slices, not rooms or floors. In Type K the
+      team’s classifier read ten living rooms as kitchens, nine stairs as storerooms and six
+      living rooms as corridors. It scored 67.9% on the communal Type K and 91.3% on the
+      conventional Type F.
     </>
   ),
 }

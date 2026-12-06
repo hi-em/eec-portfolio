@@ -10,8 +10,10 @@
 // Emilie's direction ("what if / maybes / connecting dots"); paragraphs 2-4
 // signed at her review, paragraph 1 reworked to open on her chosen question
 // while keeping the exact phrase in the first lines (D6), pending her final
-// nod. The coinage credit routes to the podcast (the term was coined ON AIR,
-// not in the note; the old "note that coined it" reading is corrected).
+// nod. The coinage credit routes to the podcast. CORRECTED 2026-12-06 (her
+// yes): the term was NOT coined on air. The episode transcript has Charles at
+// 09:07, "We've been calling it behavior information modeling", and Cleo's
+// reply at 09:21, "I hope that catches on". The paragraph now says that.
 import { Link } from 'react-router-dom'
 import SheetPage from '../components/SheetPage'
 import { ENTRIES } from '../data/registry'
@@ -94,14 +96,13 @@ export default function Pillar() {
             just the room. {PILLAR_SHORT}, if you need it short.
           </p>
           <p>
-            The name happened on air. An hour into{' '}
+            The name was already ours when we recorded. In{' '}
             <Link to="/work/podcast" viewTransition className={QUIET_LINK_TAP}>
               our podcast conversation
             </Link>{' '}
             with Dr. Cleo Valentine, the researcher building the field of architectural
-            neuroimmunology, the layer we kept circling still had no name, so we coined one
-            mid-sentence and she said she hoped it catches on. Maybe it will. This page is me
-            doing my part.
+            neuroimmunology, Charles asked her about it on air, and she said she hoped it
+            catches on. Maybe it will. This page is me doing my part.
           </p>
           <p>
             But then, the moment you score a feeling you owe people honesty about the score. So
@@ -116,7 +117,7 @@ export default function Pillar() {
               NeuroSpace
               <span className="sr-only"> (opens in new tab)</span>
             </a>{' '}
-            runs the bet live in your browser, scoring plans against published neuroarchitecture
+            runs the bet live in your browser, scoring a space against published neuroarchitecture
             research; Sensi turns it into a copilot that treats comfort as six coupled senses;
             both show their work and leave you room to argue back. The long version lives in{' '}
             <Link to="/thoughts/bim" viewTransition className={QUIET_LINK_TAP}>

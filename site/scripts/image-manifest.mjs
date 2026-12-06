@@ -154,15 +154,15 @@ export const MANIFEST = {
   neurospace: [
     {
       src: 'academic/iaac/neurospace/v2/neuro-compare-cover.webp', role: 'gif', name: 'compare-cover', quality: 90,
-      alt: 'The ordinary room against a rounded, open one: the variant form-finds live beside its control, the difference on the seam',
+      alt: 'The ordinary space against a rounded, open one: the variant form-finds live beside its control, the difference on the seam',
     },
     {
       src: 'academic/iaac/neurospace/v2/form-finding.png', role: 'gallery', name: 'form-finding', quality: 90,
-      alt: 'The room as one tensioned membrane, its cable net drawn: force density solves every node as the ceiling rises to 7.5 m',
+      alt: 'The space as one tensioned membrane, its cable net drawn: force density solves every node as the ceiling rises to 7.5 m',
     },
     {
       src: 'academic/iaac/neurospace/v2/compare.png', role: 'gallery', name: 'compare', quality: 90,
-      alt: 'Split screen: the control room beside the variant with a 4.2 m ceiling, the estimated difference, +13, on the seam',
+      alt: 'Split screen: the control space beside the variant with a 4.2 m ceiling, the estimated difference, +13, on the seam',
     },
     {
       src: 'academic/iaac/neurospace/v2/observe.png', role: 'gallery', name: 'observe', quality: 90,
@@ -182,7 +182,7 @@ export const MANIFEST = {
     },
     {
       src: 'academic/iaac/neurospace/v2/diagram-formfinding.png', role: 'gallery', name: 'the-form-finding', quality: 90, frame16x9: true, bg: '#ffffff',
-      alt: 'How the room finds its shape: the net, what is fixed, one node’s pulls cancelling, and the solve relaxing sweep by sweep',
+      alt: 'How the space finds its shape: the net, what is fixed, one node’s pulls cancelling, and the solve relaxing sweep by sweep',
     },
     {
       src: 'academic/iaac/neurospace/v2/diagram-pipeline.png', role: 'gallery', name: 'the-pipeline', quality: 90, frame16x9: true, bg: '#ffffff',
@@ -206,24 +206,24 @@ export const MANIFEST = {
     },
     {
       src: 'academic/iaac/neurospace/v2/report-4.png', role: 'gallery', name: 'report-4', quality: 90,
-      alt: 'Report, page four: every logged room as a row, every dimension as a column, and the ledger of what each change did',
+      alt: 'Report, page four: every logged space as a row, every dimension as a column, and the ledger of what each change did',
     },
     {
       src: 'academic/iaac/neurospace/v2/grasshopper-version.png', role: 'gallery', name: 'grasshopper-version', quality: 90, frame16x9: true, bg: '#ffffff',
-      alt: 'The Grasshopper version: the first NeuroSpace’s landing, red room, score pages and pipeline, computed on a server since retired',
+      alt: 'The Grasshopper version: the first NeuroSpace’s landing, red space, score pages and pipeline, computed on a server since retired',
     },
     // the first version, print only from here: the book reads these by name.
     {
       src: 'academic/iaac/neurospace/Images/neuro-cover-web.webp', role: 'gif', name: 'demo-cover', screen: false,
-      alt: 'The red parametric room of the first NeuroSpace mid-morph as a slider drags, the NeuroScore answering live in the corner',
+      alt: 'The red parametric space of the first NeuroSpace mid-morph as a slider drags, the NeuroScore answering live in the corner',
     },
     {
       src: 'academic/iaac/neurospace/Images/landing page.png', role: 'gallery', name: 'landing', screen: false,
-      alt: 'NeuroSpace landing page: enter the lab where sliders reshape a room and a live score estimates what it does to you',
+      alt: 'NeuroSpace landing page: enter the lab where sliders reshape a space and a live score estimates what it does to you',
     },
     {
       src: 'academic/iaac/neurospace/Images/view page.png', role: 'gallery', name: 'view', screen: false,
-      alt: 'The NeuroSpace lab in the browser: sliders reshape a parametric room while the live score answers back instantly',
+      alt: 'The NeuroSpace lab in the browser: sliders reshape a parametric space while the live score answers back instantly',
     },
     {
       src: 'academic/iaac/neurospace/blog/image-408.png', role: 'gallery', name: 'pipeline', screen: false,
@@ -239,7 +239,7 @@ export const MANIFEST = {
     },
     {
       src: 'academic/iaac/neurospace/Images/score02.png', role: 'gallery', name: 'score-2', screen: false,
-      alt: 'The report’s breakdown: contribution bars and a brain impact map behind the room’s estimated wellbeing score',
+      alt: 'The report’s breakdown: contribution bars and a brain impact map behind the space’s estimated wellbeing score',
     },
   ],
   // THE HUDDLE (Emilie, 2026-07-15): the cover is the WASP growth gif (the
@@ -425,11 +425,11 @@ export const MANIFEST = {
     },
     {
       src: 'academic/iaac/ballooning-market/enhanced/4k/ballooning-market-aerial-4k.png', role: 'hero', name: 'render-1',
-      alt: 'Aerial render of the Bab al-Luq block, the settled balloon roof filling the historic steel frame with color',
+      alt: 'Aerial render of the Bab al-Luq block, the settled balloon roof filling the historic iron frame with color',
     },
     {
       src: 'academic/iaac/ballooning-market/blog/image-231.png', role: 'gallery', name: 'exploded-layers',
-      alt: 'Exploded layer diagram of the pneumatic occupation: historic steel frame, spine tunnel, and the inflated balloon roof',
+      alt: 'Exploded layer diagram of the pneumatic occupation: historic iron frame, spine tunnel, and the inflated balloon roof',
     },
     {
       src: 'academic/iaac/ballooning-market/blog/image-232.png', role: 'gallery', name: 'algorithm',
