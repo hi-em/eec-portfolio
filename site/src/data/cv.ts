@@ -264,7 +264,7 @@ export const EXPERIENCE: CvEntry[] = [
       // and "stakeholders" replace "decks presented to clients and leadership".
       // THE FINAL PASS (2026-10-03, her yes): "problem-solving" (LEGO, PLP, Laing O'Rourke, Anthropic) and "clients"
       // (Arcadis) join; "feasibility" and "tool evaluations" paid for them.
-      'Bridge design and engineering: problem-solving, strategy studies, R&D presentations to clients and stakeholders.',
+      'Client-facing bridge between design and engineering: discovery, strategy studies, R&D presentations to stakeholders.',
       // Unity is on the line at her confirmation (she builds the headset
       // prototypes in it); React and Three.js are the web half.
       // UNREAL joins (ruling 99): she built the client VR walkthroughs of both
@@ -272,13 +272,13 @@ export const EXPERIENCE: CvEntry[] = [
       // 2026-10-02: "Develop software" leads (the page said neither word);
       // "AI-assisted" left this line. (It printed in the lead until
       // 2026-12-04; it now prints nowhere, and "AI-augmented" below carries it.)
-      'Develop software prototypes (event apps, brand games, VR) in React, Three.js, Unity and Unreal, user-tested on site.',
+      'Scope and ship proofs of concept (event apps, brand games, VR) in React, Three.js, Unity, Unreal; user-tested on site.',
       // "AI-augmented design workflows" is a Tier 1 bank phrase (2026-09-30).
       // ⚠ 2026-10-02 (her pick): "design" left that phrase to seat "visual
       // communication", and "own" became "take ownership of", the noun both
       // postings use.
       // THE FOSTER PASS (2026-10-03, her yes): "visualisation" (UK spelling, the DSA's) replaces imagery; "decks" paid for it.
-      'Build AI-augmented workflows for visual communication (visualisation, video); take ownership of the quality bar.',
+      'Introduce AI-augmented visualisation and video workflows, cutting turnaround from 3 days to 1; own the quality bar.',
       // THE TWO BUILT INSTALLATIONS ARE NAMED, AND LEAD (ruling 99, built
       // 2026-09-30, her call to give each its own linked line with production
       // numbers from her facts). This REVERSES her 16 Sep pick, which carried
@@ -288,14 +288,14 @@ export const EXPERIENCE: CvEntry[] = [
       // each name still leads its own LINE, which is what the link needs.)
       // "simplified in VR reviews to cut cost" is her account of the Unreal walkthrough (2026-09-30).
       // THE FOSTER PASS (2026-10-03, her yes): "geometry-driven" is the DSA's word for the attractor definition; "reviews" paid for it.
-      'Tideline, 60 mirrored fins hiding a Lincoln: geometry-driven definition, 62 nested parts, simplified in VR to cut cost.',
+      'Tideline, 60 mirrored fins hiding a Lincoln: geometry-driven, 62 nested parts, value-engineered in VR to cut cost.',
       // DfMA is the must-have the book review found under-proved: numbered parts, no fasteners, CNC files.
       // THE KEYWORD PASS (2026-10-02, her rulings, one question per line, each
       // measured at one printed line before she picked it): the lines of this
       // block were re-read against two live postings and now say, where true,
       // the postings' own words. "manufacturing" is spelled out beside the
       // acronym; "no glue or screws" and "cut files" paid for it.
-      'Codependent, a DfMA kit, designed for manufacturing: 39 CNC-cut panels, 48 slot joints, 30 options to 1, part IDs.',
+      'Codependent, a DfMA kit for manufacturing: 39 CNC-cut panels, 48 slot joints, part IDs; narrowed 30 options to 1.',
       // ⚠ Her 16 Sep pick for this line carried neither the count of built
       // installations nor the brand names; the two lines above now do both.
       // "simulation" joins form-finding (Kangaroo is a physics solver); "for the build" paid for it.
@@ -349,7 +349,7 @@ export const EXPERIENCE: CvEntry[] = [
       // "diagrams" join, "written up in" became a colon. "tech" stays hers.
       // THE FINAL PASS (2026-10-03, her yes): "AI ethics" replaces "computational design" (still in the degree title);
       // the proof is her essays on scoring people (T-106 comfort, T-118 when the tool scores people).
-      'Ongoing research in neuroarchitecture, AI ethics and emerging tech trends: essays, diagrams and tools.',
+      'Ongoing research in neuroarchitecture, AI ethics, emerging tech, explained for non-experts: essays, diagrams, tools.',
       // RINGS OF MARS LEFT THIS BLOCK (the website session, 2026-09-16): the
       // one-page sheet had 6.8px of slack, the new Geometry and BIM skills
       // row costs one line, and the checklist named this line as the one to
@@ -362,7 +362,7 @@ export const EXPERIENCE: CvEntry[] = [
       // the line can never go stale.
       // 2026-10-02 (her ruling): "documented standards" and "maintained" join;
       // the spec and the token file are the documents.
-      "Pen Table, this portfolio's design system: documented standards, one maintained token set for site, book and cards.",
+      "Pen Table, this portfolio's design system: documented standards, reusable assets, one token set for site, book, cards.",
     ],
   },
   // ARCHITECTURAL DESIGNER, Jemma Chidiac Architects, Beirut (Jan - Aug 2022)
