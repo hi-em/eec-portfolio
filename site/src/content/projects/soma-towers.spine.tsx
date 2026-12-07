@@ -6,6 +6,15 @@
 // face, the CV line, headData and the OG card all need it synchronously.
 import type { ProjectSpine } from './types'
 
+// THE AI-CHECK PASS (2026-12-06): cut to the card weight, the outcome ends on a fact, facts checked against her own account of the workflow (quoted in the comment above HOW), the CV entry in data/cv.ts, the LinkedIn record noted in soma-towers.ts, and SOMA’s public pages for Verve, District O and Enara. Not yet signed: Emilie reviews later.
+// What changed: WHAT says the three other projects in the first person (the
+// CV line says she led facade geometry and massing on all four) and loses the
+// list HOW already holds. WHY was two lessons ("the years when I learned",
+// "both have to win"); it is now one sentence built from her account ("once we
+// got out of the concept phase and into the development phase we would switch
+// to revit"). HOW loses the gross floor area sentence, which the outcome
+// already says, and step three ends on her words ("up to date in the revit
+// file as the final submission"). The outcome keeps every word.
 const spine: ProjectSpine = {
   alsoAnswers: [
     { q: 'Does parametric design actually get built?', beat: 'what' },
@@ -15,18 +24,17 @@ const spine: ProjectSpine = {
   ],
   what: (
     <>
-      Verve is a two-tower high-rise in Dubai: a shared amenities podium under both towers,
-      balconies cut into the facade rather than hung off it. As a design architect at SOMA I ran
-      the parametric facade studies in Rhino and Grasshopper, then carried what survived into
-      the Revit model: floorplans, facade strategies, the interiors of a residential tower. The
-      same desk carried District O, Enara and Saria from massing studies into their BIM sets.
+      Verve is a two-tower high-rise in Dubai, with a shared amenities podium under both towers
+      and balconies cut into the facade rather than hung off it. As a design architect at SOMA I
+      ran the parametric facade studies in Rhino and Grasshopper, then took what survived into
+      the Revit model. I worked on District O, Enara and Saria the same way, from massing
+      studies into their BIM sets.
     </>
   ),
   why: (
     <>
-      These are the years when I learned that a parametric study only matters if it survives
-      contact with a drawing set. Practice is where the elegant definition meets the door
-      schedule, and both have to win.
+      Once we were out of the concept phase, the facade studies had to fit the floor plates and
+      the door schedule.
     </>
   ),
   // ✔ SIGNED by Emilie, 2026-08-14. HOW and WHAT CAME OF IT were new to this
@@ -60,16 +68,15 @@ const spine: ProjectSpine = {
   // STILL draftCopy: this is my edit of her account, not her sentence.
   how: [
     <>
-      Move everything into Revit at design development: landscape planning, the typical
-      floor plates, the interior layouts of a luxury tower. This is where gross floor area
-      starts running the project.
+      Move everything into the Revit BIM model at design development, at LOD 300: landscape planning, the typical
+      floor plates, the interior layouts of a luxury tower.
     </>,
     <>
       Build Revit families with the visualization team, and send the same model out three ways: 3D prints, renders, a VR walkthrough in Unreal.
     </>,
     <>
-      Then bring every consultant back into the file, structure, MEP, facade, because the Revit model
-      is the submission and it has to be true on the day it leaves.
+      Then bring every consultant back into the file, structure, MEP, facade, because the Revit
+      model is the final submission and everything in it has to be up to date.
     </>,
   ],
   // ✔ RE-SIGNED by Emilie, 2026-08-18 (the book audit): slimmed by a third, US
@@ -79,7 +86,7 @@ const spine: ProjectSpine = {
     <>
       At university nobody pays for the square meters, so nobody counts them. Then you are in
       practice and gross floor area is the only number in the room: every balcony, every core
-      shifted, every planted terrace, weighed against that one figure.  The proof of
+      shifted, every planted terrace, weighed against that one figure. The proof of
       the coordination came the day a client put on a headset and walked a tower that did not
       exist yet.
     </>

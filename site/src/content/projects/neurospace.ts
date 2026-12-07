@@ -25,13 +25,13 @@ const neurospace: ProjectMeta = {
   where: 'IAAC · MACAD',
   who: 'SOLO',
   liveApp: true,
-  dek: 'Your room is doing something to you right now: move a slider and watch a browser score it live.',
+  dek: 'Your space is doing something to you right now: move a slider and watch a browser score it live.',
   dekSigned: true,
   // THE QUESTION (D4 round 2, Emilie’s direction 2026-07-14): visualize the
   // parameters + test the hypothesis. The QUESTION may ask "makes you feel"
   // (the locked hero asks the same); the TOOL’s claim stays score/estimate in
   // the dek and spine, never measure. Question + dot set SIGNED by Emilie (REINDEX batch A, 2026-07-16).
-  question: 'Can you visualize the parameters that affect how a room makes you feel?',
+  question: 'Can you visualize the parameters that affect how a space makes you feel?',
   // v2 LEADS (her ruling 106, 2026-09-30): the stack the app runs on today.
   // Grasshopper and Rhino Compute live on where the first version does: the
   // WHAT and the Grasshopper-version grid. This supersedes the 16 Aug line
@@ -67,7 +67,7 @@ const neurospace: ProjectMeta = {
   image: {
     slug: 'neurospace',
     name: 'compare-cover',
-    alt: 'The ordinary room against a rounded, open one: the variant form-finds live beside its control, the difference on the seam',
+    alt: 'The ordinary space against a rounded, open one: the variant form-finds live beside its control, the difference on the seam',
   },
   // THE BOOK PAIR, RE-BAKED FROM THE REBUILT LAB (the book swap v2,
   // 2026-09-30, her picks off real renders). It had to go: page one printed the

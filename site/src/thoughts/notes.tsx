@@ -52,6 +52,19 @@ import { QUIET_LINK_TAP } from '../lib/linkStyles'
 // index lies about the note.
 export { THOUGHT_OPENINGS } from './openings'
 
+// THE SIMPLE PASS (2026-12-06, her yes to a plan shown note by note, and her
+// rule that day: "do not treat anything as a signed line, anything can be
+// changed if it's not serving our purpose of being simple, and clear with a
+// hint of humor"). CUTS ONLY, no new sentence: the lesson at the end of ten
+// notes, one metaphor in solvers and one in heritage, two margin notes that
+// repeated the sentence beside them (learning, scoring), three contrast pairs.
+// Names added the same day: the LAU XR Lab, the two lattice weights, Schaeffer
+// 2023, Berlyne 1971. "last week" left the dark note (stale). The G4 and walk
+// signatures mentioned in the comments below predate this pass.
+// REWRITES, same night, each shown to her as before and after and applied on her
+// yes: comfort p2, respond p2 and the charcoal listening paragraph split into short
+// sentences; adjacency p3 loses two of its three "not"s; heritage says "a digital
+// proposal"; a colon now leads the lists in neuroaes, solvers and comfort.
 export const THOUGHT_NOTES: Record<string, ReactNode> = {
   // T-101 · runs long: this is the spine of the whole research direction.
   bim: (
@@ -80,8 +93,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
       <p>
         <Ref id="neurospace">NeuroSpace</Ref> was the first crack at it and{' '}
         <Ref id="sensi">Sensi</Ref> was the second. Neither is finished science.
-        But the data layer is real, it's buildable today, and somebody has to teach our models that a
-        facade is a public health decision before we pour the next one.
+        But the data layer is real, and it's buildable today.
       </p>
     </>
   ),
@@ -103,7 +115,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
       <p>
         Neuroaesthetics is the unglamorous name for a question everyone already feels: why does one
         room settle you and another keep you on edge? The field has spent years building actual
-        evidence for it, complexity and coherence in a facade, the pull of a curve over a hard
+        evidence for it: complexity and coherence in a facade, the pull of a curve over a hard
         corner, the way a closed room puts cortisol in your blood.
       </p>
       {NeuroaesFigure}
@@ -115,8 +127,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
       </p>
       <p>
         I'm not claiming a formula for beauty. I'm claiming that a lot of what we call intuition is
-        neuroarchitecture research waiting to be used, and that a designer who reads it is holding a
-        sharper instrument than one who guesses.
+        neuroarchitecture research waiting to be used.
       </p>
     </>
   ),
@@ -126,8 +137,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
     <>
       <p>
         A physics solver is the most honest collaborator I have: it doesn't care what I intended,
-        only what I actually built. I set the goals, collision, pressure, an anchor, a load, and let
-        it settle until the geometry stops arguing with itself. The good ones feel less like running
+        only what I actually built. I set the goals: collision, pressure, an anchor, a load. Then I let it settle. The good ones feel less like running
         a tool and more like negotiating with a material that has read the manual. Which raises the
         obvious problem: it read the manual I wrote.
       </p>
@@ -151,8 +161,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
         <NBDot note="the model proposes. the solver refuses." align="right" />
       </p>
       <p>
-        I use these tools constantly, and I trust them exactly as far as I can check them. My edge
-        was never generating the image. It was being willing to bin a thousand of them.
+        I use these tools constantly, and I trust them exactly as far as I can check them.
       </p>
       {GenaiFigure}
     </>
@@ -162,7 +171,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
   xreal: (
     <>
       <p>
-        I started in a lab strapping headsets onto students to see whether a lesson lands harder when
+        I started in the LAU XR Lab strapping headsets onto students to see whether a lesson lands harder when
         you can walk around inside it. Extended reality is still the most physical way I know to test
         an idea: you don't read the space, you stand in it, and your body tells you within seconds
         whether it works.
@@ -173,9 +182,14 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
         <NBDot note="a section drawing is a promise a walkthrough keeps." />
       </p>
       {XrealFigure}
+      {/* THE ENDING (2026-12-06, her yes): the last sentence is the fact from her XR
+          Lab card, in the card's earlier wording. (Kept out of the paragraph: a
+          comment between two lines of text eats the space between them.) */}
       <p>
-        I keep it in my pocket as a way of thinking, not a gadget: build the thing at full scale
+        I keep it in my pocket: build the thing at full scale
         before it's real, then let someone move through it and be honest about what they felt.
+        The students we tested with were visibly more engaged, but the research never went deeper
+        than those trials.
       </p>
     </>
   ),
@@ -191,16 +205,15 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
       {ComfortFigure}
       <p>
         Comfort as data is my attempt to take that seriously. <Ref id="sensi">Sensi</Ref> scores a
-        floor plan across six senses, thermal, visual, acoustic, spatial, olfactory, tactile,
-        calibrated to one person rather than a code-book average, and it keeps a coupling matrix so
-        that warming a room and watching the acoustics shift is a fact the tool has to face instead
-        of hide.
+        floor plan across six senses: thermal, visual, acoustic, spatial, olfactory, tactile. It is
+        calibrated to one person rather than a code-book average. And it keeps a coupling matrix,
+        so when you warm a room and the acoustics shift, the tool has to face it instead of hide
+        it.
         <NBDot note="you don't average a room. neither should the software." align="right" />
       </p>
       <p>
         None of this measures a body. It scores a design against what the research suggests and hands
-        you a reading you're free to overrule. That distinction is the whole ethic of the thing, and
-        the rest of that argument has a note of its own:{' '}
+        you a reading you're free to overrule. The rest of that argument has a note of its own:{' '}
         <Ref id="scoring">when the tool scores people</Ref>.
       </p>
     </>
@@ -212,18 +225,18 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
       <p>
         For most of my life the drawing was the output. You designed the thing, then you drew it to
         prove it existed. Lately I've started to think the drawing is the interface: the place where
-        the thinking actually happens, not the receipt you print afterward.
-      </p>
-      <p>
-        This portfolio is the argument. It's built like a notebook because that's how the work really
-        goes: a line, a note in the margin, a fix, a better line.
+        the thinking actually happens, not the receipt you print afterward. This portfolio is the
+        argument.
+        {/* 2026-12-06 (her call): the notebook line is cut ("It's built like a notebook
+            because that's how the work really goes: a line, a note in the margin, a fix,
+            a better line."). The site stopped being a notebook at the redesign. Its
+            one-sentence neighbour moved up here so it does not stand alone. */}
         <NBDot note="the honest version of a process keeps the crossings-out." />
       </p>
       {DrawifaceFigure}
       <p>
         When the drawing is live, when moving a slider redraws the room and the score answers back,
-        the gap between deciding and drawing closes. That gap is where most bad buildings are born, in
-        the lag between what you meant and what you finally documented.
+        the gap between deciding and drawing closes.
       </p>
     </>
   ),
@@ -234,12 +247,12 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
       <p>
         Evolutionary search is what I reach for when a problem is too tangled to solve head on:
         describe what good looks like, then let a population of designs breed, mutate, and compete
-        until something clever falls out. It's optimization with the humility built in, because
-        you're admitting you don't know the answer, only how to recognize it.
+        until something clever falls out. You're admitting you don't know the answer, only how to recognize it.
       </p>
       <p>
         On the <Ref id="cappelletti">Cappelletti Pavilion</Ref> it handed us two lattice topologies
-        we'd never have drawn by hand, both stable, one noticeably lighter.
+        we'd never have drawn by hand, both stable: vertex octa for the outer shell at 73 kg, edge
+        octa for the inner at 87 kg.
         <NBDot note="the machine isn't creative. it's tireless. at scale those look the same." align="right" />
       </p>
       {EvosearchFigure}
@@ -265,16 +278,14 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
         more interesting thing, which is a real conversation between old fabric and a new idea.
       </p>
       <p>
-        On <Ref id="ballooning">the Bab al-Luq market</Ref> I tried to make new technology behave
-        like a respectful guest. The
-        historic iron frame stays exactly as it is; a roof of pressure-packed balloons settles into
+        On <Ref id="ballooning">the Bab al-Luq market</Ref>, a digital proposal, the historic
+        iron frame stays exactly as it is; a roof of pressure-packed balloons settles into
         it, borrowing the structure without drilling a single new hole.
         <NBDot note="the frame is the client. the balloons are the tenants." />
       </p>
       {HeritageFigure}
       <p>
-        Heritage meets new tech works when the tech is in service of the memory, not staged on top of
-        it. The computation is only there to let something light touch something old, very gently.
+        The computation is only there to let something light touch something old, very gently.
       </p>
     </>
   ),
@@ -289,18 +300,15 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
       </p>
       {RespondFigure}
       <p>
-        Buildings that respond is the future I'm actually working toward: rooms that model their
-        effect on the people inside them and adjust, that treat a facade as a variable and not a
-        verdict. Not a smart home full of gadgets, something quieter, a structure that scores how its
-        defaults are landing and has a way to shift them.
+        Buildings that respond is the future I'm working toward: rooms that model their effect on
+        the people inside them, and adjust. A facade becomes a variable. Not a smart home full of
+        gadgets: a structure that scores how its defaults are landing and has a way to shift them.
         <NBDot note="if your building could think about you, it would probably start with a few more plants." align="right" />
       </p>
       <p>
         I want to be careful here, because this is exactly where the field oversells. I'm not
         promising a building that reads your mind or heals your stress. I'm describing one that
-        estimates, out loud and arguably, how its choices push you, and hands you the controls. The
-        dumb version of this is surveillance. The good version is a room that finally asks how it's
-        making you feel, and is willing to change its answer.
+        estimates, out loud and arguably, how its choices push you, and hands you the controls. The dumb version of this is surveillance.
       </p>
     </>
   ),
@@ -329,11 +337,10 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
         />
       </p>
       <p>
-        Listening is the same lesson from the other side. An ear has no lid; it stays open all
-        night, hearing while you sleep, so the privilege was never hearing, it's attention: someone
-        arriving with a story to tell, a question to ask, and you choosing to receive it. And the
-        anatomy is in on it: the three smallest bones in the body live in there, next to the sense
-        of balance. The organ that listens is the organ that keeps you standing.
+        Listening is the same lesson from the other side. An ear has no lid. It stays open
+        all night, hearing while you sleep. So hearing was never the privilege, attention is:
+        someone arrives with a story to tell or a question to ask, and you choose to receive it.
+        The three smallest bones in the body live in there, next to the sense of balance.
         <SketchDot
           name="ear"
           alt="Charcoal study of an ear from the LAU drawing year, drawn close and slow, folds and shadows carrying all the detail"
@@ -343,8 +350,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
       <p>
         Maybe that's the real subject: not the things, the space between them. Drawing a figure
         pulling on a rope, what comes out is the pull itself: no face, the rope barely there,
-        everything leaning toward a force you can't draw directly, only show. The connection is the
-        drawing. Draw the middle, and the rest explains itself.
+        everything leaning toward a force you can't draw directly, only show. The connection is the drawing.
         <SketchDot
           name="tension"
           alt="Charcoal sketch of a seated figure pulling a rope, face and rope left vague so the tension itself becomes the subject"
@@ -377,8 +383,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
         The trick, as far as I can tell, is that fun is not decoration on the explanation; it is
         the explanation. A LEGO brick explains discrete aggregation better than a lecture. The{' '}
         <Ref id="legoarch">lEgoarCh</Ref> film, a cathedral solving into bricks, explains that
-        pipeline better than the diagram of the pipeline does. When an idea lands, it's usually
-        because someone found the toy inside the concept.
+        pipeline better than the diagram of the pipeline does.
         <NBDot note="if the demo needs a manual, the demo isn't done." align="right" />
       </p>
       {ExplainFigure}
@@ -418,10 +423,9 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
       <p>
         The first graph connects any two rooms that share a wall. The second connects them
         only if there is a door in that wall. Subtract one from the other and what is left is
-        not noise, it is the design: every place where two rooms were allowed to touch and
-        deliberately not allowed to connect. Adjacency is not access. The interesting result
-        was a gap, not a number, which is why both graphs are built and not just the useful
-        one.
+        the design: every place where two rooms were allowed to touch and deliberately not
+        allowed to connect. Adjacency is not access. That gap is the result, which is why both
+        graphs are built.
         <NBDot note="the third graph, sightlines, is the one that argues with the other two." />
       </p>
       {/* THE FIRST PLATE (THE WORDS, 2026-07-28). It lands HERE, immediately
@@ -437,8 +441,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
         quietly inherits whoever named those layers. One careless layer moves a room into the
         wrong zone and nothing raises an error, nothing turns red, the graph just draws a
         confident picture of a building that is not there. A robust version would classify on
-        geometry and connectivity instead of on strings. The failure modes that do not throw
-        are the expensive ones.
+        geometry and connectivity instead of on strings.
       </p>
     </>
   ),
@@ -470,7 +473,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
         thing entirely. It is not, quite. Experience is what data is called when it happens to
         a body. The corridor was the example. Your shoulders were the label. Is that a
         coincidence, or did we just describe one process twice in two vocabularies?
-        <NBDot note="the corridor was the example. your shoulders were the label." align="right" />
+        
       </p>
       {ExperienceFigure}
       <p>
@@ -480,7 +483,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
         most careless data collection in history or the only honest one.
       </p>
       <p>
-        This is not an idle parallel, it is the premise under everything I build. Scoring a
+        It is the premise under everything I build. Scoring a
         room against neuroarchitecture research is only ever saying: other bodies have been in
         rooms like this one, here is what happened to them, would you like to know before you
         pour the concrete? The research is the dataset. It is small and awkward and full of
@@ -529,7 +532,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
         stop at three: it is not just autocomplete either. Guessing the next word, at that scale,
         produced things nobody put in on purpose. It writes working code. It holds an argument
         across paragraphs. Not one of the people who built it can tell you why that showed up.
-        Though people argue about whether it was ever a jump: mark the answers right or wrong
+        Though in 2023 Schaeffer and colleagues asked whether it was ever a jump: mark the answers right or wrong
         and you get a cliff, mark how close they got and the same models climb smoothly.
       </p>
       <p>
@@ -593,7 +596,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
         A score is small, portable and confident. That is what makes it useful and it is also
         the entire problem: it travels much further than the caveats attached to it, and
         nobody, ever, forwards the methodology.
-        <NBDot note="nobody forwards the methodology." />
+        
       </p>
       {ScoreFigure}
       <p>
@@ -605,8 +608,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
       <p>
         So the tools say out loud what they are. They score and they estimate, they never
         measure and never diagnose, the weights are public so you can disagree with them, and I
-        wrote agreement is not truth into the notes so the warning ships with the product. That
-        is not a disclaimer. It is a design constraint, and it costs something every time.
+        wrote agreement is not truth into the notes so the warning ships with the product. It is a design constraint, and it costs something every time.
       </p>
       <p>
         None of it stops the spreadsheet. It only means that when somebody opens the file, the
@@ -715,8 +717,8 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
           className={QUIET_LINK_TAP}
         >
           The Rest Is Science
-        </a>{' '}
-        last week, an episode I only found because <Ref id="plant">where the plant is</Ref> had
+        </a>
+        , an episode I only found because <Ref id="plant">where the plant is</Ref> had
         sent me reading about the senses. I would never have thought it worked that way, and now
         I keep wondering how many other things work backwards from what we assume. In the senses?
         In architecture? In the tech I build with?
@@ -762,8 +764,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
         campaign has been arguing since 2023 that boring buildings are bad for us. This is at
         least a mechanism for why: nothing wrong, nothing to report, nothing happening in you. I
         want to be careful, because the opposite failure exists and every airport proves it. A
-        room that surprises you at every step is not stimulating, it is exhausting. The old
-        research on this has a shape, an inverted U, and comfort sits somewhere on the slope, not
+        room that surprises you at every step is not stimulating, it is exhausting. The old research on this, Berlyne in 1971, has a shape, an inverted U, and comfort sits somewhere on the slope, not
         at either end.
       </p>
       {SilenceCurveFigure}
@@ -841,8 +842,7 @@ export const THOUGHT_NOTES: Record<string, ReactNode> = {
         arrangement in it. The same four things make two different rooms depending on where they
         stand, and the body reads the arrangement, not the inventory.{' '}
         <Ref id="adjacency">Adjacency is not access</Ref> was the same idea for doors.{' '}
-        <Ref id="sensi">Sensi</Ref>'s coupling matrix is the same idea for senses: the score lives
-        in the relations, not the items. So what would a tool look like that scored where the
+        <Ref id="sensi">Sensi</Ref>'s coupling matrix is the same idea for senses: the score lives in the relations. So what would a tool look like that scored where the
         plant is, relative to you, to the window, to the door you came in through? I know one
         person who would use it.
       </p>

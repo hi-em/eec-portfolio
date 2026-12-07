@@ -25,7 +25,7 @@ import SheetPage from '../components/SheetPage'
 import ThoughtIndexRows from '../components/ThoughtIndexRows'
 import WorkCard from '../components/work/WorkCard'
 import WorkGroundTools, { BookDownloadLink, WorkFilterRow } from '../components/work/WorkPillTools'
-import WorkOverlay from '../components/work/WorkOverlay'
+import ProjectCard from '../components/work/ProjectCard'
 import { LENSES, type Lens } from '../components/Lens'
 import { travelTo } from '../lib/navIntent'
 import { CORRELATIONS, thoughtIndexEntries } from '../data/registry'
@@ -283,7 +283,7 @@ export default function Work() {
           disappears". Un-keyed, the same open dialog swaps its content in
           place and the backdrop never blinks; WorkOverlay resets its own
           per-project state on entry.id (page, lightbox, drawer, scroll). */}
-      {selected && <WorkOverlay entry={selected} onClose={close} />}
+      {selected && <ProjectCard entry={selected} onClose={close} />}
     </SheetPage>
   )
 }

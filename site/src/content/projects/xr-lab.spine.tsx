@@ -6,6 +6,9 @@
 // face, the CV line, headData and the OG card all need it synchronously.
 import type { ProjectSpine } from './types'
 
+// THE AI-CHECK PASS (2026-12-06): cut to the card weight, the outcome ends on a fact, facts checked
+// against the lab's own sheets in incoming/academic/lau/xr-education (the seven-reaction QR
+// table, the AR board) and the record noted in xr-lab.ts. Not yet signed: Emilie reviews later.
 const spine: ProjectSpine = {
   alsoAnswers: [
     { q: 'What if the lesson could stand in the room with you?', beat: 'what' },
@@ -15,35 +18,30 @@ const spine: ProjectSpine = {
   ],
   what: (
     <>
-      Research assistant work at the LAU XR Lab, turning chemistry into something you can stand
-      inside. We researched the reactions themselves to model them accurately, animated them in
-      3ds Max and Maya, and shipped them two ways: as AR lessons a phone summons through QR
-      codes, seven reaction models in the set, and as VR experiences built in Unity for Oculus
-      headsets. I also contributed to the lab&rsquo;s research papers and documentation on XR in
-      education.
+      Research assistant work at the LAU XR Lab: chemistry reactions as AR and VR lessons. I also
+      contributed to the lab’s research papers and documentation.
     </>
   ),
   why: (
     <>
-      Two questions drove the whole experiment. Chemistry students do not always have the best
-      visualization skills, so how do you teach them something crucial and deeply technical in a
-      visual way? And how do you turn a subject that reads as boring and technical into
-      something immersive you can interact with?
+      Chemistry students do not always have the best visualization skills, so how do you teach
+      them something crucial and deeply technical in a visual way? And how do you turn a subject
+      that reads as boring and technical into something immersive you can interact with?
     </>
   ),
   how: [
-    <>Research each reaction until the chemistry is right, then model and animate it in 3ds Max
-      and Maya.</>,
-    <>Publish the animations as AR lessons behind QR codes, so the molecule appears in the room
-      through a phone camera.</>,
-    <>Import the models into Unity and build the VR versions for Oculus headsets, interactive
-      and walkable.</>,
+    <>Research each reaction, then model and animate it in 3ds Max and Maya.</>,
+    <>
+      {/* The lab's QR table lists the seven: SN1, SN2, SN2 with energy, SN1
+          alcohol, SN2 alcohol, E1 alcohol, E2 alcohol. */}
+      Publish seven SN1, SN2, E1 and E2 reactions as AR lessons a phone opens from a QR code.
+    </>,
+    <>Build the VR versions in Unity for Oculus headsets.</>,
   ],
   outcome: (
     <>
-      It stayed honestly experimental: the students we tested with were visibly more engaged,
-      but the research never went deeper than those trials. I graduated and left the team, and
-      the XR thread in my work starts here.
+      In the user tests the students were visibly more engaged, but the research never went deeper
+      than those trials. I graduated and left the team.
     </>
   ),
 }

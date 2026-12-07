@@ -4,6 +4,13 @@
 // visitor downloads one project’s prose, not all 21. The meta half stays in
 // sensi.ts and is still statically barrelled, because the grid, the plate
 // face, the CV line, headData and the OG card all need it synchronously.
+//
+// THE CARD PASS (Emilie, 2026-12-06): her own edit of the whole card, pasted
+// back as text, then the AI check. WHAT, WHY, HOW and the outcome below are
+// the words she signed that day. Gone from the earlier text: the list of the
+// six senses, "not an average", "we framed the question together", "one LLM
+// call per turn", the fourth HOW step (preview, the vision model redraw), and
+// the old outcome.
 import NB from '../../components/ui/NB'
 import type { ProjectSpine } from './types'
 
@@ -12,73 +19,68 @@ const spine: ProjectSpine = {
     { q: 'Can a copilot score how a floor plan will feel, before anyone builds it?', beat: 'what' },
     { q: 'What does comfort look like when it is scored for you, not the average?', beat: 'why' },
     { q: 'Can AI read a floor plan and tell you where the comfort breaks?', beat: 'how' },
-    { q: 'How do you bench an LLM’s judgment before trusting its comfort scores?', beat: 'outcome' },
+    // NOT YET SIGNED (2026-12-06). The earlier question, "How do you bench an
+    // LLM’s judgment before trusting its comfort scores?", implied the LLM
+    // scores. It does not: the scores come from fixed rules. This draft is
+    // built from the outcome below and waits for her own line.
+    { q: 'How do you check a comfort score when there is no ground truth?', beat: 'outcome' },
   ],
   what: (
     <>
-      Every tool in the stack could tell us how a building performs. None of them would say how a
-      room feels. Sensi closes that gap: a copilot that reads a floor plan and scores comfort
-      across six senses (thermal, visual, acoustic, spatial, olfactory, tactile), calibrated to
-      one person at a time, not an average. Project lead in a team of four (Charles Abi Chahine, Lakzhmy
-      Mari Zaro, María Sánchez Domínguez and me): we framed the question together.
+      {/* The four things are the ones the IAAC blog post names ("Structure,
+          cost, energy, code compliance ... one thing was missing from the
+          stack: how the space will actually feel"). */}
+      {/* THE CV WORDS (2026-12-06, her ask: "make a sensi pass as well"). One
+          addition to her signed text, the CV line word for word: "an agentic
+          LLM copilot". "Built the agent, evals, UI and deploy" was tried and
+          taken back out: the MY PART row of the ledger already says it.
+          Nothing else moved. Not yet signed. */}
+      We model structure, cost, energy and code compliance before a building is built. None of
+      those say how a space feels. Sensi is an agentic LLM copilot that reads a floor plan and
+      scores comfort across six senses, calibrated to one person at a time. Project lead in a
+      team of four (Charles Abi Chahine, Lakzhmy Mari Zaro, María Sánchez Domínguez and me).
     </>
   ),
   why: (
     <>
-      {/* A statement, no I and no we (Emilie, 2026-09-10, the walkthrough
-          reopen): the motivation reads as the project's, not a person's. */}
-      Comfort is usually the thing that shows up, or does not, after the design is done. Sensi
-      makes it a layer you can interrogate while the plan is still soft, because you do not walk
-      into a room and average your experience: the thing that is wrong is the thing you notice.
+      {/* Her own rewrite (2026-12-06), with the light fix she ruled on the
+          third sentence. */}
+      Senses are usually isolated when it comes to comfort analysis. Sensi makes comfort a layer
+      you can interrogate while the plan is still soft. A persona is also created, because an
+      experience cannot be averaged: each person has their own sensitivities.
     </>
   ),
   how: [
+    <>Calibrate it to one person at onboarding: thermal grudges, noise tolerance.</>,
     <>
-      {/* THE SHORT HOW (Emilie, 2026-09-11): 12 lines to 9 so the sheet fits
-          her 1080-tall screen without scrolling; measured at the real wrap.
-          The facts did not move, the words did. */}
-      Calibrate it to one person at onboarding: thermal grudges, noise tolerance.
-    </>,
-    <>
-      {/* The evals clause (the researcher pass, Emilie 2026-08-26, "c and a
-          mix"): drafted from the repo's own code — nodes/quality/evaluator.py
-          gates every reply APPROVED or REVISE, nodes/scoring/
-          suggestion_critic.py reads each suggestion for feasibility and
-          cross-sense consequences. draftCopy until she signs the words. */}
-      Route each request, one LLM call per turn, through a LangGraph graph: analyze, edit,
-      preview, audit. Two evals ride inside: a critic on every suggestion, an evaluator on every
-      reply.
+      {/* The evals clause is from the repo's own code: nodes/quality/
+          evaluator.py gates every reply APPROVED or REVISE, nodes/scoring/
+          suggestion_critic.py reads each suggestion. The two middle sentences
+          are from the final review script ("fixed rules underneath,
+          deterministic scoring, not LLM reasoning"). */}
+      Route each request through a LangGraph graph: analyze, edit, preview, audit. The LLM routes
+      the request and explains the result. The scores come from fixed rules. Two evals ride
+      inside: a critic on every suggestion, an evaluator on every reply.
     </>,
     <>
       Ripple every change, through a coupling matrix, into the neighboring senses, so a fix that
       quietly breaks another score gets flagged, not hidden.
-      <NB note={'the six scores argue like a family. the coupling matrix is the dinner table.'} />
-    </>,
-    <>
-      Preview edits before they commit, then let a vision model redraw the room, structure
-      intact, and hand over the report.
+      <NB note={'the six scores argue like a family. the coupling matrix is the dinner table.'} />
     </>,
   ],
   outcome: (
     <>
-      {/* THE SHORT OUTCOME (Emilie, 2026-09-11): 11 lines to 8, same reason
-          as the HOW above. "agreement is not truth" is her frozen line. */}
-      Two LLM providers scored the same three scenes, one arranged to fail, and mostly agreed.
-      Easy to call that validation. We wrote agreement is not truth into the notes instead, and
-      kept every disagreement as data.
-      {/* The evals sentence, cut to its first clause at the band pass (Emilie,
-          2026-09-28: the blind A/B detail from bench_quality.py left for the
-          range; evals stays named here, in HOW and in MY PART). */}{' '}
-      It hardened into evals.
-      {/* THE LIMITS (Emilie, 2026-09-10, after the Hesham Shawqy review): the
-          walkthrough ends on what the built tool does not do: estimates, then
-          the labelled couplings (the "nobody has stood in a room" validation
-          line was cut at the band pass, her ruling 2026-09-28).
-          Facts from the repo: README ("it models and estimates; it does not
-          measure"), python/comfort/sense_model.py (every coupling tagged
-          verified or inferred). draftCopy until she signs the words. */}{' '}
-      It estimates, it does not measure, and every coupling in the code is labeled verified or inferred, so you can see
-      which links rest on research and which on our reasoning.
+      {/* THE TAKEAWAY (Emilie, 2026-12-06, "A, the limit"). The earlier text
+          said two LLM providers scored three scenes and mostly agreed. The
+          record does not back that: the two-provider test compared image
+          renders for speed and cost (docs/week08/image-provider-benchmark.md
+          in the Sensi repo), and "agreement is not truth", her frozen line,
+          belongs to the coupling check (the blog: 18 of 25 survived a
+          three-vote model check, "a model vote. Agreement, not truth.").
+          The verified / inferred labels are in python/comfort/sense_model.py. */}
+      Could we ever prove it? There is no ground-truth dataset for how a floor plan feels. Our
+      coupling check was a model vote: 18 of 25 survived. Agreement is not truth, so every
+      coupling in the code is labeled verified or inferred.
     </>
   ),
 }

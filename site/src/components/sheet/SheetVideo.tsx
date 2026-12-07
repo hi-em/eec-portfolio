@@ -8,6 +8,13 @@
 // all (sound never autoplays, the addendum a11y floor). Under reduced
 // motion, save-data, or low-power: poster + controls, no autoplay, no loop,
 // preload none.
+//
+// THE CARD STARTS ITS VIDEO (2026-12-06, her ask: "for the cards that have
+// videos autoplay them on opening"). With `autoStart`, a clip WITH sound also
+// starts when the card opens, but MUTED and once (no loop): the picture moves,
+// the sound waits for the visitor's own press on the speaker. This narrows the
+// old rule "clips with an audio track never autoplay at all" to "sound never
+// autoplays"; reduced motion, save-data and low-power still get the poster.
 import { useEffect, useRef } from 'react'
 import manifest from '../../data/videos.json'
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion'
@@ -47,6 +54,7 @@ export default function SheetVideo({
   name,
   ariaLabel,
   fit = 'cover',
+  autoStart = false,
 }: {
   slug: string
   name: string
@@ -54,6 +62,8 @@ export default function SheetVideo({
   /** 'contain' letterboxes inside the host frame (the plate stage's smart
    *  hybrid, Emilie 2026-07-15: a demo video never loses its edges). */
   fit?: 'cover' | 'contain'
+  /** The project card: start on opening, muted, also when the clip has sound. */
+  autoStart?: boolean
 }) {
   const prm = usePrefersReducedMotion()
   const ref = useRef<HTMLVideoElement | null>(null)
@@ -67,16 +77,24 @@ export default function SheetVideo({
   // A silent clip may loop muted where reduced motion AND data budget allow
   // (addendum + save-data contract); anything with sound waits for the
   // visitor to press play.
-  const loops = !prm && !prefersStatic() && entry != null && !entry.audio
+  const moves = !prm && !prefersStatic() && entry != null
+  const loops = moves && !entry.audio
+  // Starts by itself: every silent loop, and (on the card) the clips with sound, muted.
+  const starts = loops || (moves && autoStart)
 
   useEffect(() => {
     const el = ref.current
-    if (!loops || !el || typeof IntersectionObserver === 'undefined') return
+    if (!starts || !el || typeof IntersectionObserver === 'undefined') return
     // Respect an explicit pause: a visitor who paused the loop is not
     // re-started by scrolling back to it (WCAG 2.2.2). Distinguish the
     // visitor's pause from the observer's own via ioPausing.
+    // The pause EVENT arrives a task later than the pause() call, so the flag
+    // is cleared here, by the event it announces, never right after the call
+    // (2026-12-06: cleared too early, the observer's own pause was read as the
+    // visitor's and the clip never started on a directly loaded card).
     const onPause = () => {
-      if (!ioPausing.current) userPaused.current = true
+      if (ioPausing.current) ioPausing.current = false
+      else userPaused.current = true
     }
     const onPlay = () => {
       userPaused.current = false
@@ -87,16 +105,18 @@ export default function SheetVideo({
       entries => {
         for (const e of entries) {
           if (e.isIntersecting && !userPaused.current) el.play().catch(() => {})
-          else if (!e.isIntersecting) {
+          else if (!e.isIntersecting && !el.paused) {
             ioPausing.current = true
             el.pause()
-            ioPausing.current = false
           }
         }
       },
       { threshold: 0.5 },
     )
     io.observe(el)
+    // Start now, without waiting for the observer's first report (a
+    // background tab delivers it late); it still pauses a clip that is out of view.
+    el.play().catch(() => {})
     return () => {
       io.disconnect()
       el.removeEventListener('pause', onPause)
@@ -105,7 +125,7 @@ export default function SheetVideo({
       // NOW, not at the clip's natural end (the codebase's PRM doctrine).
       el.pause()
     }
-  }, [loops])
+  }, [starts])
 
   if (!entry) return null
   const src = entry.sources[0]
@@ -117,7 +137,7 @@ export default function SheetVideo({
       ref={ref}
       controls
       playsInline
-      muted={loops}
+      muted={starts}
       loop={loops}
       preload={prm || prefersStatic() ? 'none' : 'metadata'}
       poster={poster ? BASE + poster.file : undefined}

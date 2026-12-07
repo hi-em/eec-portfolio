@@ -1552,6 +1552,38 @@ h3 {
 .work-dialog::backdrop {
   background: rgba(11, 14, 19, 0.55);
 }
+/* THE PROJECT CARD'S DIALOG (2026-12-06, components/work/ProjectCard.tsx).
+   The dialog is the whole viewport and paints nothing: the card, its index
+   tabs, the close disc, the thoughts tab and the rails all sit inside it, so
+   nothing that rides the card's edge is clipped (.work-dialog had to clip for
+   its rounded corners). The scrim is the same one. */
+.project-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--lang-ink);
+  overflow: hidden;
+}
+.project-dialog::backdrop {
+  background: rgba(11, 14, 19, 0.55);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-dialog[open]::backdrop {
+    animation: work-fade 260ms ease both;
+  }
+}
+@media (max-width: 1199.98px) {
+  .project-dialog {
+    touch-action: pan-y;
+  }
+}
 /* The veil: rendered by WorkOverlay as the dialog's page-side sibling, so it
    mounts and unmounts with the sheet. Above every page stacking context (the
    census tops out at z-50), inert to the pointer, and beneath the top layer

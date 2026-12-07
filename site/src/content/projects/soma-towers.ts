@@ -136,7 +136,7 @@ const somaTowers: ProjectMeta = {
     { label: 'VERVE @ SOMA', href: 'https://soma.us/verve-city-walk/' },
     { label: 'DISTRICT O @ SOMA', href: 'https://www.soma.us/district-o/p5y5k8ohl72r1mkk68pe5zxuikfcby' },
     { label: 'ENARA @ SOMA', href: 'https://www.soma.us/office-tower' },
-    { label: 'SARIA @ BEYOND', href: 'https://beyonddevelopments.ae/en/new-launches/saria' },
+    { label: 'SARIA @ BEYOND', href: 'https://beyonddevelopments.ae/Projects/saria/' },
   ],
   // S2 fix round cover: the interactive 3D unit selector capture (cropped to
   // the viewport; the sales platform’s panel and watermark never ship).

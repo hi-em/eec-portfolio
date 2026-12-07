@@ -165,16 +165,34 @@ export const VOICE = 'I work with design, technology and minds.'
 // "room" appears twice in the closing line ON PURPOSE: the room of the idiom
 // turns into a literal room being interrogated, in the same breath.
 //
+// ONE WORD, 2026-12-06 (her yes): paragraph three says NeuroSpace estimates how
+// a SPACE reads (was "a room"), her rule for NeuroSpace on every surface. The
+// two "room"s of the closing line are untouched.
+//
 // SIGNED by Emilie 2026-08-06 ("the about ending is good"). The whole BIO is
 // hers and signed now: paragraphs one to three from 2026-07-29, reordered at
 // round 6, and this closing paragraph written by her at round 7.
+// ROUND 8 · THE BROAD OPENING (Emilie, 2026-12-06, her pick B from three
+// options shown in full). Her ask: "broaden a bit more my about ... to match a
+// bit more the direction im going for", with her LinkedIn About as the model.
+//   · NEW FIRST PARAGRAPH: the CV summary, word for word (cv.ts FOCUS), which
+//     opens on the VOICE line above. The site keeps "I work with"; "at the
+//     intersection of" is hers on LinkedIn only.
+//   · GONE: "We build for the eye sometimes, which helps. Mostly we build for
+//     function, which is counterintuitive, isn’t it? We should be building for
+//     us to function at our best, not just the building." and "So I build the
+//     instruments: Sensi scores a floor plan across six senses, NeuroSpace
+//     estimates how a space reads to the brain and shows its weights so you can
+//     disagree with them." Both tied the About to buildings; the two projects
+//     sit on the same page, above it.
+//   · KEPT, untouched: the blank notebook paragraph and the closing line. "what
+//     is x doing to y?" now reads as the short form of the first sentence.
+// This reverses round 6 ("the honest limit moves first"): the limit is now
+// second. The printed book renders this same array (its About page, rebuilt
+// the same day).
 export const BIO: readonly string[] = [
+  'I work with design, technology and minds: how a space, a tool or an interface works on the people who use it. I find the real problem, prototype an answer, and make it clear enough to use.',
   'I will not pretend I can fill a blank notebook from nothing. What I am good at is judging what the machine hands back and steering it. Someday that might be for a cursor instead of a person. Dystopian or utopian?',
-  // The comma and the "not just" landed at the book audit (Emilie, 2026-08-18):
-  // she was shown that both edits touch her own signed lines and ruled "fix
-  // both as tabled", knowingly.
-  "We build for the eye sometimes, which helps. Mostly we build for function, which is counterintuitive, isn’t it? We should be building for us to function at our best, not just the building.",
-  'So I build the instruments: Sensi scores a floor plan across six senses, NeuroSpace estimates how a room reads to the brain and shows its weights so you can disagree with them.',
   'It was never about being the most interesting person in the room. But the most interested one: what is x doing to y?',
 ]
 

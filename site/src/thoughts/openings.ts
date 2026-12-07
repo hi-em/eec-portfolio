@@ -13,7 +13,7 @@ export const THOUGHT_OPENINGS: Record<string, string> = {
   genai:
     'Generative AI made the inspired gesture free. Anyone can produce a thousand renders before lunch, and a render is a promise, not a product.',
   xreal:
-    'I started in a lab strapping headsets onto students to see whether a lesson lands harder when you can walk around inside it.',
+    'I started in the LAU XR Lab strapping headsets onto students to see whether a lesson lands harder when you can walk around inside it.',
   comfort:
     "You don't walk into a room and average your experience. You walk in and the thing that's wrong is the thing you notice: the glare, the echo, the cold draft on the back of your neck.",
   drawiface:
@@ -39,7 +39,8 @@ export const THOUGHT_OPENINGS: Record<string, string> = {
   // derived from this string.
   learning:
     'You learned what a room does to you by being in rooms. Nobody sat you down with a dataset.',
-  llm: 'A large language model is a machine that guesses the next word. That is not me being kind to you, that is the whole thing.',
+  // 2026-12-06: this line had drifted from the note (it still carried an opening the note lost at the walk of 2026-07-29).
+  llm: 'LLM stands for large language model, which is to say a large model of language. Thank you, very helpful.',
   latent:
     'Machine learning borrowed the word space from us, and I would like to check what it did with it.',
   scoring:

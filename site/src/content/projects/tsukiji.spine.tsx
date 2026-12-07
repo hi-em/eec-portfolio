@@ -6,6 +6,10 @@
 // face, the CV line, headData and the OG card all need it synchronously.
 import type { ProjectSpine } from './types'
 
+// THE AI-CHECK PASS (2026-12-06): cut to the card weight, the outcome ends on a fact, facts checked
+// against the IAAC blog post (the BLOG link in tsukiji.ts), content/blog-catalog.json, the
+// boards in incoming/academic/iaac/tsukiji and the picture alts in site/src/data/images.json.
+// Not yet signed: Emilie reviews later.
 const spine: ProjectSpine = {
   alsoAnswers: [
     { q: 'Can thermal, daylight, and wind simulation reshape a building form?', beat: 'what' },
@@ -15,36 +19,46 @@ const spine: ProjectSpine = {
   ],
   what: (
     <>
-      A computational environmental analysis of the proposed 19-hectare redevelopment of Tokyo’s
-      Tsukiji fish market site. We simulated thermal comfort, daylight, wind and heat mitigation
-      under a climate that swings from wet and cold to hot and humid inside a single day. A team
-      of four: Charles Abi Chahine, Lakzhmy Mari Zaro, María Sánchez
-      Domínguez and me.
+      {/* The venue is named from the blog ("a multifunctional venue", "the
+          stadium in the center and the office buildings on the sides"). */}
+      A computational environmental analysis of the 19-hectare redevelopment proposed for Tokyo’s
+      Tsukiji fish market site: a multifunctional venue with a stadium at its center. We
+      simulated thermal comfort, daylight, wind and heat mitigation. A team of four: Charles Abi
+      Chahine, Lakzhmy Mari Zaro, María Sánchez Domínguez and me.
     </>
   ),
   why: (
     <>
       If it is hard to simply dress for Tokyo’s weather, imagine designing a 19-hectare venue for
-      it. Environmental analysis is where a form’s good intentions meet a climate that does not
-      care.
+      it.
     </>
   ),
   how: [
-    <>
-      Model the site and venue in Rhino and run Ladybug and Infrared.City across thermal comfort,
-      daylight, wind and heat.
-    </>,
+    <>Model the site and venue in Rhino and run the studies in Ladybug and Infrared.City.</>,
     <>Test the starting hypothesis: that minor modifications to the original form would be enough.</>,
     <>
-      When they were not, reshape the form itself, with Galapagos searching the roof geometry for
-      a shape that performs.
+      {/* CORRECTED (2026-12-06, not yet signed). The earlier step said
+          Galapagos searched the roof geometry for a shape that performs. The
+          blog and the Galapagos board say it rotated and scaled the original
+          geometry: "a validation loop using Infrared.City and Galapagos to
+          fact-check our massing against a full 360-degree rotation". */}
+      When they were not, revise the form after each study, then rotate the massing through 360
+      degrees with Galapagos and Infrared.City to check its orientation.
     </>,
   ],
   outcome: (
     <>
-      The simulations killed the polite version: minor modifications had minimal impact on
-      environmental performance, so the massing changed. The honest lesson is that environmental
-      analysis is a design partner, not a report you attach at the end.
+      {/* THE ENDING (2026-12-06, not yet signed). The blog's conclusion, no
+          more: the tweaks "had minimal impact"; "we altered the scale of the
+          towers surrounding the stadium and populated the zones where heat
+          lingers with trees"; "While 88% of the area performed well, we
+          identified specific courtyard zones that trapped heat in the summer";
+          "the building's original orientation was the statistical winner for
+          maximizing airflow". */}
+      Minor modifications had minimal impact on environmental performance. 88% of the area
+      performed well, but the courtyards trapped heat in summer, so we altered the scale of the
+      towers around the stadium and placed trees where the heat lingers. Across the full
+      rotation, the original orientation was the best for airflow.
     </>
   ),
 }

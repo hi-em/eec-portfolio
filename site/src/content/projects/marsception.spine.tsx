@@ -6,6 +6,13 @@
 // face, the CV line, headData and the OG card all need it synchronously.
 import type { ProjectSpine } from './types'
 
+// THE AI-CHECK PASS (2026-12-06): cut to the card weight, the outcome ends on a fact, facts checked against the submitted board (incoming/competitions/rings of mars/MARS246875258.jpg), her own telling quoted in marsception.ts, the file dates of her renders (14 and 15 May 2024) and the public Volume Zero results page for Marsception 2024. Not yet signed: Emilie reviews later.
+// What changed: WHAT opens on the site and names the competition year. WHY
+// opens on her own sentence ("we designed a ring because we wanted to take
+// advantage of the craters") and holds the next-crater idea once. HOW is
+// untouched: the image tools are still not named, because no source names
+// them. The outcome ends on the Top 50 listing; "my first proof", "an early
+// bet" and "it aged well" are gone.
 const spine: ProjectSpine = {
   alsoAnswers: [
     { q: 'Could AI help design a Mars habitat, years before that was normal?', beat: 'how' },
@@ -15,18 +22,16 @@ const spine: ProjectSpine = {
   ],
   what: (
     <>
-      A habitat ring for Mars, a two-person competition entry with Charles Abi Chahine. Ring
-      4000 sits in the rim of a crater inside Valles Marineris: a 3D printed regolith shell
-      holding farming, research, living pods and a transportation ring in one closed loop, with
-      the long game that every crater gets its own ring until the rings are a community. It
-      placed in Marsception&rsquo;s Top 50.
+      Ring 4000 sits in the rim of a crater inside Valles Marineris, on Mars: a 3D printed
+      regolith shell holding farming, research, living pods and a transportation ring in one
+      closed loop. Charles Abi Chahine and I entered it in Marsception 2024, as a team of two.
     </>
   ),
   why: (
     <>
-      The craters are the site Mars already gives you, so the ring takes their shape instead of
-      fighting it. And a ring suits everything a habitat needs: the ecosystem closes on itself,
-      the transport runs in a loop, and the future expansion is just the next crater over.
+      We designed a ring because we wanted to take advantage of the craters. A ring also suits
+      a habitat: the ecosystem closes on itself, the transport runs in a loop, and the next
+      crater gets the next ring, until the rings are a community.
     </>
   ),
   how: [
@@ -43,9 +48,8 @@ const spine: ProjectSpine = {
   ],
   outcome: (
     <>
-      Top 50 at Marsception, listed with both our names on the public results page. And my first
-      proof that generative tools and architecture could share a desk: an early bet, and it aged
-      well.
+      Ring 4000 placed in Marsception&rsquo;s Top 50, listed with both our names on the public
+      results page.
     </>
   ),
 }

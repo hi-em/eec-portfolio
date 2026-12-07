@@ -1,0 +1,540 @@
+{
+ "astroidal": {
+  "img": "astroidal",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "layout",
+    "label": "The star as a house"
+   },
+   {
+    "name": "equations",
+    "label": "The equations"
+   },
+   {
+    "name": "iterations",
+    "label": "Three sets of numbers"
+   }
+  ],
+  "more": []
+ },
+ "ballooning-market": {
+  "img": "ballooning-market",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "render-1",
+    "label": "Balloons fill the market"
+   },
+   {
+    "name": "design-matrix",
+    "label": "Nine runs compared"
+   },
+   {
+    "name": "epic-fails",
+    "label": "Two runs that failed"
+   }
+  ],
+  "more": []
+ },
+ "cappelletti": {
+  "img": "cappelletti",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "poster",
+    "label": "The pavilion by a pond"
+   },
+   {
+    "name": "lattice",
+    "label": "Where it moves"
+   },
+   {
+    "name": "two-topologies",
+    "label": "Two lattices, weighed"
+   }
+  ],
+  "more": []
+ },
+ "chair-sim": {
+  "img": "chair-sim",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "matrix",
+    "label": "Eight poses, eight chairs"
+   },
+   {
+    "name": "inflate",
+    "label": "The pillow"
+   },
+   {
+    "name": "gh-definition",
+    "label": "The steps in order"
+   }
+  ],
+  "more": []
+ },
+ "codependent": {
+  "img": "codependent",
+  "grid": "a",
+  "figures": [
+   {
+    "name": "reality-check",
+    "label": "Missing pieces on site"
+   },
+   {
+    "name": "ten-options",
+    "label": "Ten options, one chosen"
+   },
+   {
+    "name": "model-to-cuts",
+    "label": "From model to cut sheets"
+   },
+   {
+    "name": "the-joints-built",
+    "label": "The joints as built"
+   }
+  ],
+  "more": [
+   {
+    "name": "option-29-in-use"
+   },
+   {
+    "name": "slot-support-gather"
+   }
+  ]
+ },
+ "data-geometry": {
+  "img": "data-geometry",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "thermal-in-model",
+    "label": "Thermal comfort on the towers"
+   },
+   {
+    "name": "air-spheres",
+    "label": "A table becomes spheres"
+   },
+   {
+    "name": "control-room",
+    "label": "The control room"
+   }
+  ],
+  "more": []
+ },
+ "encounter": {
+  "img": "encounter",
+  "grid": "a",
+  "figures": [
+   {
+    "name": "section",
+    "label": "Section through the tombs"
+   },
+   {
+    "name": "floor-plan",
+    "label": "Plan of the cemetery"
+   },
+   {
+    "name": "cemetery-aerial",
+    "label": "The terraces from above"
+   },
+   {
+    "name": "chapel-light",
+    "label": "Light in the chapel"
+   }
+  ],
+  "more": []
+ },
+ "falcon": {
+  "img": "falcon",
+  "grid": "a",
+  "figures": [
+   {
+    "name": "storm-takeoff-view",
+    "label": "The monument at takeoff"
+   },
+   {
+    "name": "aircraft-anatomy-sketches",
+    "label": "Aircraft studies by hand"
+   },
+   {
+    "name": "process-02-lines-to-3d",
+    "label": "From lines to form"
+   },
+   {
+    "name": "site-plan",
+    "label": "Plan on the roundabout"
+   }
+  ],
+  "more": [
+   {
+    "name": "takeoff-angle-sketches"
+   },
+   {
+    "name": "calligraphy-wings-exploded"
+   },
+   {
+    "name": "day-aerial-roundabout"
+   }
+  ]
+ },
+ "homage": {
+  "img": "homage",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "sectional-axo",
+    "label": "Cut through the housing bar"
+   },
+   {
+    "name": "exploded-axo",
+    "label": "Three layers"
+   },
+   {
+    "name": "typology-matrix",
+    "label": "Three unit types"
+   }
+  ],
+  "more": []
+ },
+ "huddle": {
+  "img": "huddle",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "sectioned-model",
+    "label": "The cluster cut open"
+   },
+   {
+    "name": "climate-wind",
+    "label": "Wind and climate data"
+   },
+   {
+    "name": "axonometric",
+    "label": "From above"
+   }
+  ],
+  "more": []
+ },
+ "legoarch": {
+  "img": "legoarch",
+  "grid": "a",
+  "figures": [
+   {
+    "name": "pipeline",
+    "label": "AI proposes, code checks"
+   },
+   {
+    "name": "split-and-merge",
+    "label": "Cubes merged into bricks"
+   },
+   {
+    "name": "honest-part",
+    "label": "The one that failed",
+    "dark": true
+   },
+   {
+    "name": "outputs",
+    "label": "What one prompt returns",
+    "dark": true
+   }
+  ],
+  "more": [
+   {
+    "name": "mesh-vs-lego",
+    "dark": true
+   },
+   {
+    "name": "lora-sweep",
+    "dark": true
+   }
+  ]
+ },
+ "lungs": {
+  "img": "lungs",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "kpi-map",
+    "label": "How the targets connect"
+   },
+   {
+    "name": "kpi-dashboard",
+    "label": "Live scores"
+   },
+   {
+    "name": "speckle-live",
+    "label": "The tower, live"
+   },
+   {
+    "name": "stress-test",
+    "label": "The calm ranking"
+   }
+  ],
+  "more": []
+ },
+ "marsception": {
+  "img": "mars",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "board",
+    "label": "The competition board",
+    "dark": true
+   },
+   {
+    "name": "sectional-perspective",
+    "label": "Section through the ring"
+   },
+   {
+    "name": "ring-plan",
+    "label": "The ring plan"
+   },
+   {
+    "name": "transfer-box",
+    "label": "The capsule"
+   }
+  ],
+  "more": []
+ },
+ "narkomfin": {
+  "img": "narkomfin",
+  "grid": "a",
+  "figures": [
+   {
+    "name": "graphsage-f",
+    "label": "The model reads the rooms",
+    "dark": true
+   },
+   {
+    "name": "type-f-graph",
+    "label": "Floors as a graph",
+    "dark": true
+   },
+   {
+    "name": "communities-f",
+    "label": "Rooms that group",
+    "dark": true
+   },
+   {
+    "name": "graphsage-k",
+    "label": "Where the model fails",
+    "dark": true
+   }
+  ],
+  "more": []
+ },
+ "neurospace": {
+  "img": "neurospace",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "form-finding",
+    "label": "The lab mid experiment"
+   },
+   {
+    "name": "the-form-finding",
+    "label": "How the space finds its shape"
+   },
+   {
+    "name": "method",
+    "label": "The method"
+   },
+   {
+    "name": "report-1",
+    "label": "The report"
+   }
+  ],
+  "more": [
+   {
+    "name": "the-pipeline"
+   },
+   {
+    "name": "inside"
+   },
+   {
+    "name": "grasshopper-version"
+   }
+  ]
+ },
+ "playscape": {
+  "img": "playscape",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "section",
+    "label": "Children climbing the net"
+   },
+   {
+    "name": "inflate",
+    "label": "Mounds"
+   },
+   {
+    "name": "net-drop",
+    "label": "The net falls"
+   }
+  ],
+  "more": []
+ },
+ "podcast": {
+  "img": "podcast",
+  "grid": "c",
+  "figures": [],
+  "more": []
+ },
+ "sensi": {
+  "img": "sensi",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "act-2-flow",
+    "label": "The pipeline as a flowchart",
+    "dark": true
+   },
+   {
+    "name": "shape-scored",
+    "label": "A floor plan scored for Wren",
+    "dark": true
+   },
+   {
+    "name": "grid-colour",
+    "label": "The score grid",
+    "dark": true
+   },
+   {
+    "name": "ripple-chord",
+    "label": "The ripple chord",
+    "dark": true
+   }
+  ],
+  "more": [
+   {
+    "name": "the-gap",
+    "dark": true
+   },
+   {
+    "name": "vision-room-card",
+    "dark": true
+   },
+   {
+    "name": "coupling-map",
+    "dark": true
+   },
+   {
+    "name": "vision-before-after",
+    "dark": true
+   },
+   {
+    "name": "what-if",
+    "dark": true
+   },
+   {
+    "name": "galaxy-burst",
+    "dark": true
+   }
+  ]
+ },
+ "soma-towers": {
+  "img": "verve",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "two-tower-elevation",
+    "label": "Two towers in elevation"
+   },
+   {
+    "name": "typical-plan",
+    "label": "Typical floor"
+   },
+   {
+    "name": "amenities-plan",
+    "label": "Amenities level"
+   },
+   {
+    "name": "dusk-facade",
+    "label": "At dusk"
+   }
+  ],
+  "more": []
+ },
+ "tideline": {
+  "img": "tideline",
+  "grid": "a",
+  "figures": [
+   {
+    "name": "concealment-at-the-event",
+    "label": "A visitor looks in"
+   },
+   {
+    "name": "behind-the-scenes",
+    "label": "Fins in the workshop"
+   },
+   {
+    "name": "inside-the-definition",
+    "label": "Six steps, curve to kit"
+   },
+   {
+    "name": "exploded-kit",
+    "label": "The kit pulled apart"
+   }
+  ],
+  "more": [
+   {
+    "name": "the-lift"
+   },
+   {
+    "name": "glimpse-sight-fan"
+   }
+  ]
+ },
+ "tsukiji": {
+  "img": "tsukiji",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "form-evolution",
+    "label": "Five shapes, each one revised"
+   },
+   {
+    "name": "daylight-floors",
+    "label": "Daylight fails the corners"
+   },
+   {
+    "name": "galapagos",
+    "label": "The search running"
+   },
+   {
+    "name": "radiation-sun-hours",
+    "label": "Sun on the first shape"
+   }
+  ],
+  "more": []
+ },
+ "urban-risk": {
+  "img": "urban-risk",
+  "grid": "c",
+  "figures": [
+   {
+    "name": "model-performance",
+    "label": "Three models that failed"
+   },
+   {
+    "name": "pipeline",
+    "label": "The pipeline"
+   },
+   {
+    "name": "shap-explanations",
+    "label": "What drives a prediction"
+   }
+  ],
+  "more": []
+ },
+ "xr-lab": {
+  "img": "xr",
+  "grid": "c",
+  "figures": [],
+  "more": []
+ }
+}

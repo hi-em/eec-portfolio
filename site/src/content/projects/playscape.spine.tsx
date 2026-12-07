@@ -6,6 +6,7 @@
 // face, the CV line, headData and the OG card all need it synchronously.
 import type { ProjectSpine } from './types'
 
+// THE AI-CHECK PASS (2026-12-06): cut to the card weight, the outcome ends on a fact, facts checked against her submission board ("just for fun a playscape", module-01/S.3-complex-forming/S.3-submissions/02), the Grasshopper canvas picture (incoming/academic/iaac/just for fun - a playscape) and the component names and Python script inside her Grasshopper file. Not yet signed: Emilie reviews later.
 const spine: ProjectSpine = {
   alsoAnswers: [
     { q: 'How do you form find a playground in Kangaroo?', beat: 'what' },
@@ -15,17 +16,14 @@ const spine: ProjectSpine = {
   ],
   what: (
     <>
-      Python scripted base surfaces are meshed and inflated with Kangaroo pressure goals into
-      five soft mounds; then two square rope nets drop in sequence, catch on the inflatables and
-      tension into a double layer climbing canopy. Anchor heights and net rotation are the
-      iteration dials; a section grounds it with padded floors and porthole openings for kids.
+      Two square nets drop onto five inflated mounds and settle into a double layer climbing
+      canopy, all of it form found in Kangaroo.
     </>
   ),
   why: (
     <>
-      Just for fun, which is the honest reason. But play is a real structural brief: everything
-      in the frame is form found, nothing is drawn by hand, and the section still reads like a
-      place a kid would run to.
+      {/* The board is titled "just for fun a playscape". */}
+      Just for fun.
     </>
   ),
   // HOW + OUTCOME added 2026-08-21 (her ask: every spine carries all four
@@ -33,28 +31,37 @@ const spine: ProjectSpine = {
   // of the Kangaroo physics solver, multiple simulations in one loop
   // (collision, gravity, wind, force), and form finding as the word that
   // mattered.
+  // THE AI-CHECK PASS (2026-12-06) checked that account against her submitted
+  // Grasshopper file (S.3 assignment 02) and its canvas picture:
+  // 1. The base surface script IS the astroidal ellipsoid script of
+  //    assignment 01, character for character.
+  // 2. Three solvers in a row (inflatable structure, mesh 01, mesh 02), not
+  //    one loop.
+  // 3. The goals in the file: Pressure, SoftBodyCollide, EdgeLengths, Floor
+  //    and Smooth on the mounds; VertexLoads, Anchor, EdgeLengths and
+  //    Length(Line) on each net. There is no wind goal in the file, and no
+  //    collision goal between a net and the mounds: the nets are anchored at
+  //    their corners and at the mound heights. So "wind" and "collision
+  //    catches them" are out until she says another file had them.
+  // Gone too: the section step (padded floors, portholes), the step furthest
+  // from the solver.
   how: [
     <>
-      Script the base surfaces in Python; inflate them with Kangaroo pressure goals into five soft
-      mounds.
+      Take the base surface from the astroidal ellipsoid script of the assignment before, and mesh
+      it low poly.
     </>,
-    <>
-      Drop two square rope nets in sequence: gravity pulls, collision catches them on the
-      inflatables, and they tension into a double layer climbing canopy.
-    </>,
-    <>
-      Shake the settled state with wind and force loads to see what holds; anchor heights and net
-      rotation are the iteration dials.
-    </>,
-    <>Ground it with a section: padded floors and porthole openings for kids.</>,
+    <>Inflate five of them into mounds, then drop the two nets one after the other.</>,
+    <>Iterate on two dials, anchor height and net rotation.</>,
   ],
   outcome: (
     <>
-      Form finding was the point, and it is the word that mattered: the geometry was never drawn,
-      it was negotiated with a physics solver holding pressure, gravity, collision and wind in
-      one loop until they agreed. Kangaroo stopped being a plugin and became a counterparty. The
-      playground is the byproduct; what stayed is knowing how to ask a solver for a shape, and to
-      take its refusals seriously.
+      {/* The three versions and their labels are the iterations panel of the
+          board (r = 45 with c1 +2 and c2 +3; r = 0; r = 45 with c1 and c2 at
+          0). */}
+      The definition runs three Kangaroo solvers in a row. The first holds pressure, soft body
+      collision and a floor for the mounds. The other two hold vertical loads and anchors, one
+      per net. There are three versions: nets rotated 45 degrees with raised anchors, no
+      rotation, and rotated without raised anchors.
     </>
   ),
 }
