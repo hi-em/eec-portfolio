@@ -40,3 +40,9 @@ site/favicon-check.png
 # OS noise
 Thumbs.db
 .DS_Store
+
+# The flipbook at /beim lives in a private repo and is fetched by the deploy; never commit it here
+_beim/
+site/public/beim.html
+site/public/beim.jpg
+site/public/beim-pages/

@@ -36,6 +36,23 @@ jobs:
             exit 1
           fi
           echo "PII guard clean."
+      # /beim is the thesis booklet as a flipbook. Its files live in a private
+      # repo, so they never enter this public history; the key can only read
+      # that one repo. If the fetch fails the deploy stops, and the site that is
+      # already live stays up. To take the booklet down, empty that repo and redeploy.
+      - name: Fetch the flipbook (private repo)
+        uses: actions/checkout@v4
+        with:
+          repository: hi-em/beim-flipbook
+          ssh-key: ${{ secrets.BEIM_DEPLOY_KEY }}
+          path: _beim
+          persist-credentials: false
+      - name: Place the flipbook in the site
+        run: |
+          if [ -f _beim/beim.html ]; then
+            cp -r _beim/beim.html _beim/beim.jpg _beim/beim-pages site/public/
+          fi
+          rm -rf _beim
       - uses: actions/setup-node@v4
         with:
           node-version: 22
