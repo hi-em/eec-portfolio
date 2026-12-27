@@ -179,137 +179,12 @@ textarea,
   }
 }
 
-/* THE CV COLUMN (the CV pass, Emilie's ruling 2026-07-27). The three-column
-   landscape record is RETIRED: the page is one vertical column at every width,
-   in the same order the PDF prints, so the screen and the paper read alike.
-   The only job left for this rule is the measure. Long prose lines (the
-   summary, the in-place project lines, the award lines) get unreadable past
-   ~90 characters on a wide screen, so the column is capped rather than
-   full-bleed. It stays a plain media-query-free max-width: nothing about the
-   layout needs to change with the viewport. */
-.cv-col,
-.cv-measure {
-  /* WIDE ENOUGH THAT EVERY BULLET IS ONE LINE, exactly as the printed page
-     (her call 2026-07-27). Measured: at 16px the longest bullet needs 906px,
-     so the column is 57rem. That is a ~118 character measure, which is far
-     past the comfortable 65-90 for PROSE, and fine for what actually lives at
-     this width: discrete one-line items where the eye never has to find the
-     start of a continuation line.
-     Everything that IS prose (the summary, entry notes, award text, the
-     writing line) is capped narrower by .cv-prose below, so the long measure
-     is paid only where it buys the one-line rule. */
-  max-width: 57rem;
-  /* CENTRED, not left-hung (her call 2026-07-27). */
-  margin-inline: auto;
-
-  /* THE CV LADDER, one place, both surfaces (print.css mirrors these names at
-     print sizes). Scaled 1.35x for the screen at her call 2026-07-27: the page
-     had been carrying PRINT sizes onto a display, so body sat at 13px when 16
-     is the reading norm on the web. Scale B: body lands exactly on 16. The measure widens with it so lines
-     do not turn short and choppy.
-
-     NAME  > LEAD > SECTION > BLOCK > BODY > META
-     BLOCK is whatever leads an entry: a job title, a degree name, a skills
-     group name. Her rule: one level leads every block the same way, which is
-     why BLOCK and BODY share a size and separate on weight alone. */
-  --cv-name: 2.25rem; /* 36px */
-  --cv-lead: 1.125rem; /* 18px */
-  --cv-section: 0.75rem; /* 12px */
-  --cv-block: 1rem; /* 16px */
-  --cv-body: 1rem; /* 16px */
-  --cv-meta: 0.8125rem; /* 13px */
-  --cv-gap-section: 2.4rem;
-  --cv-gap-entry: 1.05rem;
-  --cv-gap-bullet: 0.18rem;
-
-  /* THE CV'S ONE ACCENT is now literally --lang-interaction, the site red.
-     That used to be forbidden here because a red heading that did nothing
-     would be a false affordance. Her fix removed the premise: the section
-     headings ARE links now, each one centring its own section, so red means
-     exactly what it means everywhere else on this site. The name stays ink,
-     matching the landing. */
-  --cv-accent: var(--lang-interaction);
-}
-/* ROOM TO BREATHE (her call 2026-07-27): the record used to start flush under
-   the header pill and end flush at the viewport foot. */
-.cv-top {
-  padding-top: 4rem;
-}
-/* THE PHONE STEP (the phone pass, 2026-08-03). This page had NO responsive
-   rule of any kind: the whole ladder above, tuned on a 912px measure, was
-   landing unchanged in a 350px column.
-   Two things it cost, both measured at 390x844:
-   - the name set 36px against 350px, so "Emilie El Chidiac | Design Technology
-     Architect" broke over four lines at leading 1.1, which reads as a stack of
-     fragments rather than a name and a role;
-   - .cv-top's 64px sat directly under a ~76px sticky header band, so 140px, a
-     sixth of the screen, was spent before the record began.
-   Nothing below the name moves: --cv-body stays 16px, because the record is
-   the thing you came to read and 16 is the reading norm. Only the display
-   sizes and the top air step down, which is the same treatment the landing's
-   role line got on 2026-08-02. */
-@media (max-width: 639px) {
-  .cv-col,
-  .cv-measure {
-    --cv-name: 1.75rem; /* 28px: two lines at 350px, not four */
-    --cv-lead: 1.0625rem; /* 17px, the site's reading measure */
-    --cv-gap-section: 2rem;
-  }
-  .cv-top {
-    padding-top: 2rem;
-  }
-}
-/* 7rem here was the whole "I can scroll past the footer" bug (her report,
-   2026-07-28). It existed to stop the record ending flush against the viewport
-   foot back when /cv had NO footer. The in-flow footer now occupies that space,
-   so the old value was 112px of empty scroll travel below the last line with
-   nothing in it. What is left is the gap between the record and the pill. */
-.cv-bottom {
-  padding-bottom: 2.5rem;
-}
-
-/* THE GLASS SCRIM (her call 2026-07-27, replacing a mask fade). Content used
-   to be sliced off at a hard edge as it scrolled to the top of the band. A
-   mask dissolved it instead, which was softer but explained nothing: text
-   evaporating for no reason.
-   This is the site's own vocabulary applied to the problem. A sticky band of
-   glass sits at the top of the scroller and content passes UNDER it, blurring
-   as it goes. "Slides under glass" is a physical explanation, which is why it
-   reads as natural where a fade read as an effect.
-   It is inert: pointer-events none so it never eats a click, aria-hidden in
-   the markup, and its own mask feathers the glass out rather than ending it
-   on a line (a hard-edged blur band would just be a different hard edge). */
-.scroll-scrim {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  height: 3.5rem;
-  margin-bottom: -3.5rem;
-  /* flex:none is load-bearing: the scroller is a flex column, so an empty
-     child with a height and a default flex-shrink of 1 collapsed to 0 and the
-     scrim rendered as literally nothing. */
-  flex: none;
-  pointer-events: none;
-  /* A GRADIENT OF THE GROUND, not backdrop-filter. The first build used
-     backdrop blur plus a mask and rendered as nothing: Chrome does not
-     compose mask-image with backdrop-filter reliably, and a blur over a flat
-     single-colour ground has almost nothing to blur anyway. Painting the
-     ground itself, fading to transparent, is what actually reads as content
-     sliding under the header. */
-  background: linear-gradient(
-    to bottom,
-    var(--lang-ground) 0%,
-    var(--lang-ground) 55%,
-    transparent 100%
-  );
-}
 /* THE STICKY HEADER'S OWN SCRIM, PHONES ONLY (the phone pass, 2026-08-02).
    Once the frame stopped freezing below lg, the header became a band that real
    content slides under. The pill itself is glass and handles what passes behind
    IT, but the strip around it (12px each side, 12 above, 6 below) is bare, so
-   type was sliding through those slivers unfaded. This is the same ground
-   gradient .scroll-scrim uses, just attached to the header instead of living
-   inside a scroller that no longer exists here. It sits BEHIND the header's own
+   type was sliding through those slivers unfaded. This is a gradient
+   of the ground, attached to the header. It sits BEHIND the header's own
    children (the header is a z-40 stacking context, so a negative z-index cannot
    escape it) and is inert, like every scrim in this language.
    It stops at lg, where the frame is frozen and nothing passes under anything. */
@@ -327,61 +202,8 @@ textarea,
       transparent 100%
     );
   }
-  /* /cv's own top scrim is redundant now: the header carries one. Two stacked
-     gradients read as a heavier band than either was designed to be. */
-  .scroll-scrim {
-    display: none;
-  }
 }
 
-.cv-name {
-  font-size: var(--cv-name);
-  line-height: 1.1;
-}
-.cv-lead {
-  font-size: var(--cv-lead);
-  line-height: 1.45;
-}
-/* Kept as a hook, deliberately unconstrained: capping prose narrower than the
-   bullets produced ragged one-word last lines and a summary that broke to
-   three lines while the record ran to 912px. One measure, whole page. */
-.cv-prose {
-  max-width: none;
-}
-.cv-h2 {
-  font-size: var(--cv-section);
-}
-.cv-block {
-  font-size: var(--cv-block);
-  line-height: 1.35;
-}
-.cv-text {
-  font-size: var(--cv-body);
-  line-height: 1.4;
-}
-.cv-meta {
-  font-size: var(--cv-meta);
-}
-.cv-section + .cv-section {
-  margin-top: var(--cv-gap-section);
-}
-.cv-entry + .cv-entry {
-  margin-top: var(--cv-gap-entry);
-}
-.cv-bullets {
-  display: grid;
-  gap: var(--cv-gap-bullet);
-  margin-top: 0.3rem;
-}
-/* Hanging indent so a wrapped bullet aligns under its first word, never under
-   the chevron. The chevron is decorative and aria-hidden; the list is a real
-   ul/li, so screen readers announce the list, not the glyph. */
-.cv-bullet {
-  font-size: var(--cv-body);
-  line-height: 1.4;
-  padding-left: 0.9em;
-  text-indent: -0.9em;
-}
 /* Hide the scroll wheel everywhere the frame's middle band scrolls (Emilie:
    "the scrolling control should be invisible"); the region stays scrollable
    and keyboard-reachable. */
@@ -1063,6 +885,145 @@ li[data-glow] > button {
   }
 }
 
+/* THE RECORD'S ONE OPEN LINE (components/RecordList.tsx). --record-open is the
+   tallest panel's height, so two lines trading places keep the sum constant:
+   same duration, same curve, one growing exactly as the other shrinks. */
+.record-fold {
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    height 300ms var(--ease-soft),
+    opacity 200ms;
+}
+.record-fold[data-open] {
+  height: var(--record-open, auto);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .record-fold {
+    transition: none;
+  }
+}
+
+/* THE MINI WINDOW (components/MiniWindow.tsx has the why). Fixed over a page
+   that stays still. The shadow is a drop-shadow on the OUTER box because the
+   face is clipped while it opens, and a box-shadow would be clipped with it. */
+.mini-window {
+  position: fixed;
+  z-index: 45;
+  filter: drop-shadow(0 14px 30px rgb(11 14 19 / 0.16)) drop-shadow(0 0 1px rgb(11 14 19 / 0.3));
+}
+.mini-window__face {
+  padding: 22px 26px 20px;
+  border-radius: 22px;
+  background: light-dark(#ffffff, #171c24);
+}
+.mini-window__close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: light-dark(#ffffff, #171c24);
+  color: var(--lang-ink);
+  font-size: 15px;
+  cursor: pointer;
+  animation: mini-rise 320ms var(--ease-soft) 220ms backwards;
+}
+.mini-window__close:hover {
+  color: var(--lang-interaction);
+}
+.mini-window__close:focus-visible {
+  outline: 2px solid var(--lang-interaction);
+  outline-offset: 2px;
+}
+@media (max-width: 699.98px) {
+  .mini-window__close {
+    top: 8px;
+    right: 8px;
+  }
+  /* The ✕ is inside the window here, so the title leaves it room. */
+  .mini-window__face > :first-child {
+    padding-right: 34px;
+  }
+}
+@keyframes mini-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+/* SENT: the form and "Landed" share one cell, so the window keeps its size and
+   the thread draws where the words were. --sent-wait is the form's fade; the
+   sound (lib/sentSound.ts) waits exactly as long. */
+.ask-stack {
+  --sent-wait: 140ms;
+  display: grid;
+}
+.ask-stack > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.ask-form {
+  transition: opacity 160ms var(--ease-soft);
+}
+.ask-form[data-gone] {
+  opacity: 0;
+}
+/* The form's fields: each rises, then its line draws itself left to right, the
+   same hand as the "Landed" thread. */
+.ask-field {
+  position: relative;
+  display: block;
+  animation: mini-rise 320ms var(--ease-soft) calc(var(--i, 0) * 45ms + 180ms) backwards;
+}
+.ask-field::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: light-dark(rgb(22 24 29 / 0.2), rgb(255 255 255 / 0.2));
+  transform-origin: left;
+  animation: ask-line 620ms var(--ease-soft) calc(var(--i, 0) * 60ms + 220ms) backwards;
+}
+.ask-field:focus-within::after {
+  background: var(--lang-interaction);
+}
+@keyframes ask-line {
+  from {
+    scale: 0 1;
+  }
+}
+.ask-field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 5px 0 8px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: none;
+  color: var(--lang-ink);
+  font: 400 17px/1.45 'Source Serif 4', serif;
+}
+.ask-field ::placeholder {
+  color: var(--lang-ink-muted);
+  font-style: italic;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini-window__close,
+  .ask-field,
+  .ask-field::after {
+    animation: none;
+  }
+}
+
 /* ============================================================
    THE SEND (THE WORDS, Emilie's ask 2026-07-29: "a fun animation with a small
    message that confirms it was sent").
@@ -1080,16 +1041,16 @@ li[data-glow] > button {
 .sent-line {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: sent-draw 520ms var(--ease-soft) forwards;
+  animation: sent-draw 520ms var(--ease-soft) var(--sent-wait) forwards;
 }
 .sent-mark {
   opacity: 0;
   transform-origin: center;
-  animation: sent-pop 240ms var(--ease-soft) 420ms forwards;
+  animation: sent-pop 240ms var(--ease-soft) calc(var(--sent-wait) + 420ms) forwards;
 }
 .sent-word {
   opacity: 0;
-  animation: sent-rise 320ms var(--ease-soft) 620ms forwards;
+  animation: sent-rise 320ms var(--ease-soft) calc(var(--sent-wait) + 620ms) forwards;
 }
 @keyframes sent-draw {
   to {

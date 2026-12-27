@@ -51,22 +51,21 @@ import { useEffect, useRef } from 'react'
 // the award tile holds the first screen ~22s.
 const PX_PER_SECOND = 10
 
-// THE LAG WAS THE SHIMMER, NOT THE ENGINE (the lag hunt, closed 2026-08-20).
-// Her report was that the drift "felt a bit laggy"; the frame numbers were
-// clean on every machine that could be measured, and the URL ladder she
-// stepped on her own screen cleared the suspects one by one: backdrop-blur
-// off felt NO smoother ("if anything a bit more obvious" — the glass stays),
-// but ?snap=1 she ruled "feels better". The cause: at fractional display
-// scaling (her laptop runs 2.5×) a layer translated by SUB-pixel amounts
-// resamples its texture every frame, so crisp hairlines and mono text
-// shimmer as they cross pixel boundaries — which the eye reads as lag, at
-// any speed, with or without blur. So the painted transform now rounds to
-// whole DEVICE pixels (see `paint` below), the same stepping native
-// scrolling produces: at 10px/s and 2.5× that is 25 crisp steps a second.
-// Two more findings from the same hunt, both kept: the belt used to sit DEAD
-// after a mouse drag (Chrome focuses a link on mousedown, so :focus-within
-// held it until the next click anywhere — the blur in endDrag releases it),
-// and the drift speed is hers off the ladder.
+// WHOLE PIXELS OR FRACTIONS: IT DEPENDS ON THE SCREEN (2026-12-27, her note:
+// "the belt animation can be smoother"). Two truths, each measured on a screen
+// she really uses:
+//   - her laptop, 2.5 device pixels per pixel (2026-08-20): fractions made the
+//     hairlines shimmer, and stepping whole DEVICE pixels fixed it. At 10px/s
+//     that is 25 fine steps a second.
+//   - her monitor, 1 device pixel per pixel: the same rule gives 10 steps of a
+//     whole pixel a second, which is not motion, it is ticking.
+// So the grid is used where it is fine enough to disappear (2 and up), and the
+// belt glides in fractions, on its own layer, everywhere else. Read at paint
+// time, because a window can be dragged from one screen to the other.
+const FINE_GRID = 2
+// THE BELT HAS WEIGHT. It used to stop dead under the cursor and start at full
+// speed after. Now it eases: this is the time constant of both, in ms.
+const EASE_MS = 220
 // After a hand lets go, the belt glides, then waits this long before drifting
 // again. Short, because "it continues from where I stopped" is the whole point;
 // long enough that the drift does not appear to fight the last of the glide.
@@ -129,6 +128,8 @@ export default function useBeltDrift({
     let onScreen = true
     // px per ms, carried out of a drag into the glide
     let velocity = 0
+    // 0 is still, 1 is the full drift; everything in between is the easing
+    let pace = 0
 
     // Half the doubled track: wrapping by exactly this lands on an identical
     // tile, which is what makes the loop invisible. Guard against zero (before
@@ -141,16 +142,13 @@ export default function useBeltDrift({
       if (v < 0) return v + h
       return v
     }
-    // THE DEVICE-PIXEL SNAP (her ruling off the ladder, 2026-08-20: "snap
-    // feels better" — the header comment has the whole account). The OFFSET
-    // stays fractional — the arithmetic of the loop, the wrap and the glide
-    // are untouched — only the PAINTED value rounds to the device grid, so
-    // edges are always crisp instead of resampling every frame. dpr is read
-    // once per mount; a zoom change mid-visit paints on the old grid until
-    // the next mount, which is invisible (the rounding is at worst half a
-    // device pixel off).
-    const dpr = window.devicePixelRatio || 1
-    const paint = (v: number) => Math.round(v * dpr) / dpr
+    // Only the PAINTED value ever lands on the grid; the arithmetic of the
+    // loop, the wrap and the glide stays fractional.
+    const paint = (v: number) => {
+      const dpr = window.devicePixelRatio || 1
+      return dpr >= FINE_GRID ? Math.round(v * dpr) / dpr : v
+    }
+    track.style.willChange = 'transform'
     const write = (v: number) => {
       offset = v
       const p = paint(v)
@@ -193,16 +191,36 @@ export default function useBeltDrift({
           write(wrap(offset + velocity * dt))
           velocity *= Math.pow(GLIDE_FRICTION, dt / 16)
           if (Math.abs(velocity) < GLIDE_STOP_PX_PER_MS) {
+            // Thrown the way it drifts, it simply carries on; thrown the other
+            // way it has to turn round, so it eases up from nothing.
+            pace = velocity > 0 !== reverseRef.current ? 1 : 0
             velocity = 0
-            userUntil = now() + RESUME_AFTER_MS
           }
         }
         raf = requestAnimationFrame(frame)
         return
       }
-      if (still()) {
+      const stop = still()
+      // Held by a hand, out of sight, or motion turned off: at once. Otherwise
+      // it eases, both ways.
+      if (stop && (dragging || !onScreen || document.hidden || prm.matches)) pace = 0
+      else pace += ((stop ? 0 : 1) - pace) * (1 - Math.exp(-dt / EASE_MS))
+      if (stop && pace < 0.02) {
+        // It comes to rest ON the grid: moving text may sit between two pixels,
+        // text you have stopped to read may not.
+        const dpr = window.devicePixelRatio || 1
+        // The next line of it in the direction of travel, never back.
+        const px = offset * dpr
+        const near = Math.abs(px - Math.round(px)) < 0.05
+        const rest = (near ? Math.round(px) : reverseRef.current ? Math.floor(px) : Math.ceil(px)) / dpr
+        if (!dragging && Math.abs(rest - offset) > 0.01) {
+          write(offset + (rest - offset) * 0.2)
+          raf = requestAnimationFrame(frame)
+          return
+        }
         // Sleep. The one stillness that ends by CLOCK rather than by event is
         // the post-gesture rest (`userUntil`), so that alone arms a timer.
+        pace = 0
         running = false
         const wait = userUntil - now()
         if (wait > 0) {
@@ -212,10 +230,7 @@ export default function useBeltDrift({
         return
       }
       if (dt) {
-        // The offset advances fractionally every frame (the whole reason the
-        // belt is translated rather than scrolled); `write` snaps only what
-        // is painted.
-        const step = (PX_PER_SECOND * dt) / 1000
+        const step = (PX_PER_SECOND * pace * dt) / 1000
         write(wrap(offset + (reverseRef.current ? -step : step)))
       }
       raf = requestAnimationFrame(frame)
@@ -254,6 +269,7 @@ export default function useBeltDrift({
     const onPointerDown = (e: PointerEvent) => {
       if (e.button !== 0) return
       dragging = true
+      pace = 0
       moved = 0
       velocity = 0
       startPos = lastPos = point(e)

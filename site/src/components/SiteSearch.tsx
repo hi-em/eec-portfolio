@@ -31,12 +31,14 @@ import type { Lens } from './Lens'
 import { ENTRIES } from '../data/registry'
 import { MIND, nodeRoute } from '../landing/mindGraph'
 
-// The four doors, so typing "cv" finds the page and not only its contents.
+// The doors, plus the two names the About page used to have, so typing "cv" or
+// "contact" still finds it.
 const DOORS: { label: string; to: string }[] = [
   { label: 'WORK', to: '/work' },
   { label: 'THOUGHTS', to: '/thoughts' },
-  { label: 'CV', to: '/cv' },
-  { label: 'CONTACT', to: '/contact' },
+  { label: 'ABOUT', to: '/about' },
+  { label: 'CV', to: '/about' },
+  { label: 'CONTACT', to: '/about#write' },
 ]
 
 // THE JUMP BAR'S INDEX. It used to be labels only, so "comfort" found nothing
@@ -68,7 +70,7 @@ const JUMP_ITEMS: JumpItem[] = [
 // renders /work behind a dialog: matching it keeps the header identical while a
 // project is open, so the search does not vanish and reappear around the sheet.
 export function hasSiteSearch(pathname: string): boolean {
-  if (pathname === '/' || pathname === '/cv' || pathname === '/contact') return true
+  if (pathname === '/' || pathname === '/about') return true
   if (pathname === '/work' || pathname.startsWith('/work/')) return true
   // A THOUGHT LEAF JOINED THEM (Emilie, 2026-08-06: "we can also have the jump
   // bar here as well"). It was excluded on 2026-08-06 for a reason that stopped

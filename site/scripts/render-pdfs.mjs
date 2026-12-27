@@ -25,6 +25,10 @@ const here = dirname(fileURLToPath(import.meta.url))
 const SITE = join(here, '..')
 const DIST = join(SITE, 'dist')
 const PUBLIC = join(SITE, 'public', 'assets')
+// THE CV IS PRIVATE (Emilie, 2026-12-27): printed and proven on every build, but
+// written only to career/cv/, which git ignores. It never enters dist/ or
+// public/. In CI there is no career folder, so there it is proven and dropped.
+const CAREER = join(SITE, '..', 'career')
 const CALIBRATION = join(SITE, '..', 'content', 'RECRUITER-CALIBRATION.md')
 
 const TARGETS = [
@@ -965,6 +969,18 @@ try {
     }
     assertWeight(pdf.length, target.kind)
     const ok = failures.length === before && overflowing.length === 0 && spilling.length === 0
+
+    if (target.kind === 'cv') {
+      const kb = Math.round(pdf.length / 1024)
+      if (!ok) console.error(`  ${kb}KB -> not written (checks failed)`)
+      else if (!existsSync(CAREER)) console.log(`  ${kb}KB -> proven, not kept (no career folder here)`)
+      else {
+        mkdirSync(join(CAREER, 'cv'), { recursive: true })
+        writeFileSync(join(CAREER, 'cv', target.file), pdf)
+        console.log(`  ${kb}KB -> career/cv (private)`)
+      }
+      continue
+    }
 
     const distOut = join(DIST, 'assets')
     mkdirSync(distOut, { recursive: true })

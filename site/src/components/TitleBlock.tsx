@@ -23,8 +23,7 @@ import SiteSearch, { hasSiteSearch } from './SiteSearch'
 const NAV: { label: string; to: string }[] = [
   { label: 'WORK', to: '/work' },
   { label: 'THOUGHTS', to: '/thoughts' },
-  { label: 'CV', to: '/cv' },
-  { label: 'CONTACT', to: '/contact' },
+  { label: 'ABOUT', to: '/about' },
 ]
 
 // Which door owns the current path (deep pages light their door: /work/sensi

@@ -16,7 +16,7 @@ import { LENSES, LensGlyph, type Lens } from '../components/Lens'
 // out of the book — her standing rule ("the book names no role") finally
 // caught the one line that had been grandfathered past it. The landing still
 // makes the claim; the book now makes it only in her voice.
-import { BIO, BIO_VARIABLES, VOICE } from '../landing/identity'
+import { ABOUT, ASK, ON_MY_MIND } from '../landing/identity'
 import { MIND, THREADS, VIEWBOX, spline, starPath } from '../landing/mindGraph'
 import type { BookAsset } from '../content/projects/types'
 import { thoughtIndexEntries } from '../data/registry'
@@ -1121,21 +1121,8 @@ function IndexPage({ side }: { side: PageSide }) {
    the third one was, and the record lives where it always did, at /cv and in
    the CV PDF. The foot line still points at it. */
 
-/**
- * The BIO’s two variables in italic, and nothing else.
- *
- * A LIST, NOT A HEURISTIC, and that distinction is load-bearing (see
- * landing/identity.ts): "italicise any standalone single letter" would catch
- * every "I" in the first paragraph. LandingCover does the same job for the
- * screen off the same BIO_VARIABLES export, so the two renditions cannot drift.
- */
-function renderBioParagraph(para: string): ReactNode[] {
-  const vars = new Set<string>(BIO_VARIABLES)
-  return para.split(/\b/).map((piece, i) =>
-    vars.has(piece) ? <em key={i}>{piece}</em> : <span key={i}>{piece}</span>,
-  )
-}
-
+/* THE BOOK'S ABOUT PAGE. The words are her one text (landing/identity.ts), the
+   same as /about and LinkedIn; the record lives at /about and not on this page. */
 function AboutPage() {
   return (
     <A4Page outline="About">
@@ -1150,7 +1137,7 @@ function AboutPage() {
             the masthead at size. The word "About" survives for the bookmark
             panel via data-outline, so the chapter row does not change. */}
         <p className="pr-about__meta pr-kicker">About</p>
-        <h2 className="pr-about__stand">{VOICE}</h2>
+        <h2 className="pr-about__stand">{ABOUT.what}</h2>
 
         {/* data-must-fit: the page probe only sees content pushed past the SHEET,
             and this column is absolutely positioned inside a box that is 20mm
@@ -1160,14 +1147,11 @@ function AboutPage() {
         <div className="pr-about__cols" data-must-fit>
           <div>
             <p className="pr-about__ch">Who</p>
-            {BIO.map((para, i) => (
-              <p className="pr-about__bio" key={i}>
-                {/* THE TWO VARIABLES SET IN ITALIC, the same rendering the
-                    landing does off BIO_VARIABLES. A list, not a heuristic:
-                    italicising every standalone letter would catch the "I" in
-                    paragraph one. See identity.ts for why the variables are
-                    variables and must never be resolved into an example. */}
-                {renderBioParagraph(para)}
+            {/* The sentence above is the text's first; these follow it, and its
+                last line closes the book. Nothing is printed twice. */}
+            {[ABOUT.how, ABOUT.hike].map((para) => (
+              <p className="pr-about__bio" key={para}>
+                {para}
               </p>
             ))}
           </div>
@@ -1234,7 +1218,7 @@ function AboutPage() {
             legend stays gone (round 3). */}
         <div className="pr-about__foot">
           <span className="pr-mono pr-mono--muted">
-            <PrLink href={`${ORIGIN}/cv`}>{SITE}/cv</PrLink>
+            <PrLink href={`${ORIGIN}/about`}>{SITE}/about</PrLink>
           </span>
           <Folio n={2} side="recto" />
         </div>
@@ -1261,7 +1245,7 @@ function Colophon() {
         {/* The landing’s signed caption, with the ask SHE wrote at the book
             audit (Emilie, 2026-08-18): the last page now asks the reader one
             question instead of only looking back at the book. Her words. */}
-        <p className="pr-dek" style={{ margin: 0 }}>this is what’s on my mind. what’s in yours?</p>
+        <p className="pr-dek" style={{ margin: 0 }}>{ON_MY_MIND} {ASK}</p>
         {/* THE LAST PAGE IS THE ONE THAT HAS TO WORK (2026-08-16). These three
             were the whole point of the links pass: a reader who reaches the
             colophon has decided to get in touch, and until now the file

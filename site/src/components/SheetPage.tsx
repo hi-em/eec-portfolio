@@ -24,13 +24,11 @@ export default function SheetPage({
   center = true,
   footer = true,
   footerTools,
-  footerInFlow = false,
   fill = false,
-  fadeTop = false,
   reach,
 }: {
   children: ReactNode
-  /** /work + /cv run full-width (cap 1920); other pages keep the column. */
+  /** /work + /about run full-width (cap 1920); other pages keep the column. */
   wide?: boolean
   /** A page's own tools on the header line, right of the pill. */
   pillTools?: ReactNode
@@ -40,32 +38,16 @@ export default function SheetPage({
       document that reads top-first can opt out. */
   center?: boolean
   /** Pages whose contact/identity already lives elsewhere drop the footer to
-      kill repetition (/contact IS the contact sheet, so its middle band
+      kill repetition (/about IS the contact sheet, so its middle band
       already holds every link the footer would repeat). */
   footer?: boolean
   /** A page's own control inside the footer's right-hand group, beside the
-      contact links (/cv's PDF download; board C2, 2026-07-28). Ignored when
+      contact links (/work's book). Ignored when
       `footer` is false. */
   footerTools?: ReactNode
-  /** THE FOOTER SCROLLS WITH THE RECORD (her review 2026-07-28, /cv). The
-      frozen band is right for a page you look AT; /cv is a page you read
-      THROUGH, and a permanently parked pill under a long document is a wall,
-      not a frame. In flow it renders as the last thing inside the scroller,
-      so you reach the end of the record and the contact row is simply there.
-      It drops the `page-foot` view-transition name for the same reason the
-      landing's does: a name shared between a scrolled-away box and a frozen
-      one makes the browser fly it across the viewport on the way out.
-      `-mx` cancels the scroller's own gutter so the pill keeps the exact inset
-      the frozen one has; `mt-auto` parks it at the foot if the content is ever
-      short enough not to overflow. */
-  footerInFlow?: boolean
   /** The content FILLS the middle band (so its own children can scroll
-      inside it, like /cv's per-column scroll) instead of centring. */
+      inside it) instead of centring. */
   fill?: boolean
-  /** A sticky band of glass at the top of the scroller: content passes under
-      it and blurs rather than being sliced at a hard edge. Opt-in per page,
-      because it costs a compositing layer and only long documents need it. */
-  fadeTop?: boolean
   /** THE ROOM'S OWN VERBS, in the thumb arc (the phone pass, 2026-08-03;
       components/reach/). A tab on the right edge that opens a vertical list of
       the things you are in this room to do. Her pick from four built and tried
@@ -163,7 +145,6 @@ export default function SheetPage({
         // will not, which is the whole point of the change.
         className="no-scrollbar relative flex flex-1 flex-col px-5 outline-none sm:px-8 lg:overflow-y-auto"
       >
-        {fadeTop ? <div aria-hidden="true" className="scroll-scrim" /> : null}
         <div
           // `page-rise` carries the phone's 8px entrance lift (language.css).
           // It lives HERE and not on <main> because a transform makes an element
@@ -176,28 +157,16 @@ export default function SheetPage({
         >
           {children}
         </div>
-        {/* THE FOOTLINE FOLLOWS ITS FOOTER (rights pass round 2, 2026-07-30).
-            When the pill scrolls in flow the ownership line scrolls with it, so
-            you reach the end of the document and the whole closing block is
-            simply there; when the pill is frozen the line is frozen under it.
-            A line stranded at the foot of the frame while its pill scrolled
-            away would read as a stray sentence. */}
-        {footer && footerInFlow && (
-          <div className="-mx-5 mt-auto sm:-mx-8">
-            <Footer inFlow tools={footerTools} />
-            <Footline hideOnPhone />
-          </div>
-        )}
       </main>
-      {footer && !footerInFlow && <Footer tools={footerTools} />}
-      {/* IT RENDERS EVEN WHEN THE PILL DOES NOT. /contact drops the footer
+      {footer && <Footer tools={footerTools} />}
+      {/* IT RENDERS EVEN WHEN THE PILL DOES NOT. /about drops the footer
           because its contact IS the content, but it is also the only page that
           collects anything, so the one line saying where a message goes has to
           survive there. This is why the footline is not part of Footer. */}
       {/* hideOnPhone tracks whether a FOOTER PILL is on this page: where there
-          is one, the credit rides inside it below sm (Footer.tsx). /contact
+          is one, the credit rides inside it below sm (Footer.tsx). /about
           drops the pill, so there it stays a band at every width. */}
-      {!(footer && footerInFlow) && <Footline hideOnPhone={footer} />}
+      <Footline hideOnPhone={footer} />
       <ReachControls set={reach} />
     </div>
   )

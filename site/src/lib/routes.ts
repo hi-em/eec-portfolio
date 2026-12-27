@@ -31,8 +31,7 @@ export const STATIC_ROUTES = [
   '/',
   '/work',
   '/thoughts',
-  '/cv',
-  '/contact',
+  '/about',
   '/rights',
   PILLAR_PATH,
 ]
@@ -52,11 +51,12 @@ export const PUBLIC_ROUTES: string[] = [
 export const LEGACY_REDIRECTS: { from: string; to: string }[] = [
   { from: '/notebook', to: '/thoughts' },
   { from: '/explore', to: '/' },
-  // /about became /contact (2026-07-28). This one is NOT a retired sheet
-  // number nobody typed: it was a door for the site's whole public life, it
-  // sits in the sitemap Google has already crawled, and it is the address in
-  // every link shared before today. It redirects forever.
-  { from: '/about', to: '/contact' },
+  // /contact and /cv became one page, /about (2026-12-27). Both were doors for
+  // the site's whole public life and both are printed or shared: the book's
+  // second page names /cv. They redirect forever. /contact keeps its promise by
+  // arriving with the form open.
+  { from: '/contact', to: '/about#write' },
+  { from: '/cv', to: '/about' },
   ...ENTRIES.filter((e) => e.explore != null).map((e) => ({
     from: `/explore/${e.id}`,
     to: '/',

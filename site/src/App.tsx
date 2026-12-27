@@ -29,8 +29,7 @@ const Work = lazy(() => import('./pages/Work'))
 const ShowcaseRoute = lazy(() => import('./pages/ShowcaseRoute'))
 const Thoughts = lazy(() => import('./pages/Thoughts'))
 const ThoughtRoute = lazy(() => import('./pages/ThoughtRoute'))
-const Contact = lazy(() => import('./pages/Contact'))
-const CV = lazy(() => import('./pages/CV'))
+const About = lazy(() => import('./pages/About'))
 // THE SMALL PRINT (the rights pass, 2026-07-30): ownership, credit and what
 // the site collects. Lazy like every interior page, and reached from the
 // footline only, never from the four doors.
@@ -157,7 +156,6 @@ const COUNT_BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 const READ_MS = 30_000
 const DOORS: ReadonlyArray<readonly [RegExp, string]> = [
   [/^https?:\/\/sensi\.emiliechidiac\.com(\/|$)/i, 'sensi'],
-  [/\/cv-emilie-el-chidiac\.pdf$/i, 'cv-pdf'],
   [/\/portfolio-emilie-el-chidiac\.pdf$/i, 'book-pdf'],
   [/^https?:\/\/(www\.)?github\.com(\/|$)/i, 'github'],
   [/^https?:\/\/(www\.)?linkedin\.com(\/|$)/i, 'linkedin'],
@@ -393,26 +391,16 @@ export const routes: RouteObject[] = [
       },
       { path: '/notebook', element: <NotebookRedirect /> },
       {
-        // THE CONTACT DOOR (her ruling 2026-07-28). Was /about until the bio
-        // moved onto the landing and left a contact sheet behind; the old
-        // address redirects forever (LEGACY_REDIRECTS), because it has been
-        // shared and it is in the sitemap Google already crawled.
-        path: '/contact',
+        path: '/about',
         element: (
           <Suspense fallback={LinesHold}>
-            <Contact />
+            <About />
           </Suspense>
         ),
       },
-      { path: '/about', element: <Navigate to="/contact" replace /> },
-      {
-        path: '/cv',
-        element: (
-          <Suspense fallback={LinesHold}>
-            <CV />
-          </Suspense>
-        ),
-      },
+      // One page since 2026-12-27; lib/routes.ts has the why.
+      { path: '/contact', element: <Navigate to="/about#write" replace /> },
+      { path: '/cv', element: <Navigate to="/about" replace /> },
       {
         // THE SMALL PRINT (the rights pass, 2026-07-30). No door lights for it
         // (activeDoor returns -1 for non-door rooms, like the pillar and 404),

@@ -21,7 +21,7 @@ import { PRINT_FIGURES } from './figures'
 import printImages from '../data/print-images.json'
 import { WORK_ENTRIES } from '../data/work'
 import { ENTRIES, CORRELATIONS, thoughtIndexEntries } from '../data/registry'
-import { BIO, BIO_VARIABLES } from '../landing/identity'
+import { ABOUT, ASK, ON_MY_MIND } from '../landing/identity'
 import { layoutAssetPage, LEAD_HEMLINE_MM, LEAD_CAP_MM, LEAD_GAP_MM } from './assetGeometry'
 import { EDUCATION, EXPERIENCE, ESSAY_COUNT, BLOG_COUNT } from '../data/cv'
 
@@ -439,31 +439,21 @@ describe('the book census', () => {
   // anything newly written for print, which is the entire reason the page ships
   // without draftCopy.
   test('the about page carries the signed bio verbatim, and the colophon closes', () => {
-    // renderToString inserts <!-- --> between adjacent expressions, and the bio
-    // is split per word to italicise its two variables, so strip the markup
-    // before matching prose. (This is exactly how an earlier "18 THOUGHTS"
-    // assertion failed against markup reading "18<!-- --> THOUGHTS".)
-    // ...and renderToString escapes apostrophes to &#x27;, which is what made
-    // the first version of this assertion fail on the one bio paragraph that
-    // contains one ("which is counterintuitive isn't it?").
+    // Strip the markup and the comments renderToString puts between adjacent
+    // expressions, and unescape its apostrophes, before matching prose.
     const prose = bookHtml
       .replace(/<[^>]*>/g, '')
       .replace(/<!--.*?-->/g, '')
       .replace(/&#x27;/g, "'")
       .replace(/&quot;/g, '"')
       .replace(/&amp;/g, '&')
-    for (const para of BIO) {
-      const plain = para.replace(/<[^>]*>/g, '')
-      expect(prose, 'the book prints the landing bio verbatim').toContain(plain)
+    for (const line of [ABOUT.what, ABOUT.how, ABOUT.hike]) {
+      expect(prose.split(line), 'her text, printed once each').toHaveLength(2)
     }
-    // The two variables are set in italic, the same rendering the landing does.
-    for (const v of BIO_VARIABLES) expect(bookHtml).toContain(`<em>${v}</em>`)
     // The CV sheet is GONE from the book, not merely moved.
     expect(bookHtml, 'the CV sheet left the book').not.toContain('pr-cv2')
-    // The colophon closes with the landing's signed caption (escaped by
-    // renderToString, so match around the apostrophe).
-    expect(bookHtml).toContain('this is what')
-    expect(bookHtml).toContain('on my mind')
+    // ...and its last line closes the book.
+    expect(prose).toContain(`${ON_MY_MIND} ${ASK}`)
   })
 
   // THE CONTENTS ON PAGE 2 MUST NAME REAL PAGES. A page number that drifts is

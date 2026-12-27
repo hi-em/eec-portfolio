@@ -52,8 +52,7 @@ type Loader = () => Promise<unknown>
 const WORK: Loader = () => import('../pages/Work')
 const THOUGHTS: Loader = () => import('../pages/Thoughts')
 const THOUGHT_LEAF: Loader = () => import('../pages/ThoughtRoute')
-const CONTACT: Loader = () => import('../pages/Contact')
-const CV: Loader = () => import('../pages/CV')
+const ABOUT: Loader = () => import('../pages/About')
 const PILLAR: Loader = () => import('../pages/Pillar')
 
 /** The chunk a public path will need, or null for routes with none. */
@@ -63,10 +62,9 @@ function loaderFor(path: string): Loader | null {
   if (p === '/work' || p.startsWith('/work/')) return WORK
   if (p === '/thoughts') return THOUGHTS
   if (p.startsWith('/thoughts/')) return THOUGHT_LEAF
-  // Both addresses warm the same chunk: /about only redirects, but a visitor
+  // All three warm the same chunk: /contact and /cv only redirect, but a visitor
   // hovering an old shared link is heading for the same page.
-  if (p === '/contact' || p === '/about') return CONTACT
-  if (p === '/cv') return CV
+  if (p === '/about' || p === '/contact' || p === '/cv') return ABOUT
   // '/' is in the entry bundle; /sheets/* only redirects; unknown -> 404, which
   // is not lazy. Nothing to warm.
   return null
@@ -86,11 +84,11 @@ export function preloadPath(path: string): void {
   })
 }
 
-/** After first paint, warm the four doors: the common path off the landing. */
+/** After first paint, warm the doors: the common path off the landing. */
 export function warmDoors(): void {
   if (PRERENDERING) return
   const run = () => {
-    ;[WORK, THOUGHTS, CONTACT, CV].forEach((load) => {
+    ;[WORK, THOUGHTS, ABOUT].forEach((load) => {
       if (started.has(load)) return
       started.add(load)
       load().catch(() => started.delete(load))

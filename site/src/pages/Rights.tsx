@@ -241,8 +241,8 @@ export default function Rights() {
               </Clause>
               <Clause n="2.3">
                 Requests for any other use may be made{' '}
-                <Link to="/contact" viewTransition className={QUIET_LINK_TAP}>
-                  through the contact page
+                <Link to="/about#write" viewTransition className={QUIET_LINK_TAP}>
+                  through the about page
                 </Link>
                 .
               </Clause>

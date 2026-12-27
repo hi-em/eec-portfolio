@@ -53,17 +53,18 @@
       href="/src/assets/fonts/martian-mono-400.woff2"
     />
     <!-- LCP pass (2026-07-12): only the fonts the landing hero actually sets
-         are preloaded. The two Source Serif files (~246KB) moved off the
-         critical path (prose pages swap them in on first navigation); Caveat
-         joined at low priority because the handwritten positioning line IS
-         the landing's LCP element, and its late swap was the LCP. -->
+         are preloaded. Source Serif's roman stays off the critical path (prose
+         pages swap it in on first navigation). Its ITALIC took Caveat's place
+         on 2026-12-27: the large sentence under the name is set in it, and a
+         late swap there is the one a visitor would see. Low priority, because
+         the name above it comes first. -->
     <link
       rel="preload"
       as="font"
       type="font/woff2"
       crossorigin
       fetchpriority="low"
-      href="/src/assets/fonts/caveat-var.woff2"
+      href="/src/assets/fonts/source-serif-var-italic.woff2"
     />
     <title>Emilie El Chidiac | Design Technologist</title>
     <meta

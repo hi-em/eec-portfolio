@@ -341,7 +341,7 @@ try {
         `<title>Emilie El Chidiac</title>` +
         `<meta name="robots" content="noindex">` +
         `<meta http-equiv="refresh" content="0;url=${target}">` +
-        `<link rel="canonical" href="${target}">` +
+        `<link rel="canonical" href="${target.replace(/#.*$/, '')}">` +
         `</head><body><p><a href="${target}">This address moved: ${target}</a></p></body></html>\n`,
     )
   }

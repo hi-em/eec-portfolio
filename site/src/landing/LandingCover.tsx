@@ -33,7 +33,6 @@ import { Link } from 'react-router-dom'
 import ExploreErrorBoundary from '../components/ExploreErrorBoundary'
 import Footer from '../components/Footer'
 import Footline from '../components/Footline'
-import LogoMark from '../components/LogoMark'
 import TitleBlock from '../components/TitleBlock'
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion'
 import useIsDesktop from '../hooks/useIsDesktop'
@@ -53,29 +52,23 @@ import { ENTRIES, thoughtIndexEntries } from '../data/registry'
 const MindGraph = lazy(() => import('./MindGraphView'))
 
 // SIGNED (G4, 2026-07-12) + the 2026-07-27 additions. See identity.ts.
-import { ADJECTIVES, BIO, BIO_VARIABLES, VOICE } from './identity'
+import { ASK, CURIOSITY, ON_MY_MIND, VOICE } from './identity'
 
-// THE BIO'S VARIABLES, IN ITALIC (Emilie, 2026-08-06). The closing line ends on
-// the general form of the question the instruments ask, "what is x doing to y?",
-// and the two letters are variables rather than words. Italic is the convention
-// that says so; rendered in roman beside it, she read the roman version as a
-// placeholder nobody had filled in, and picked this one.
-//
-// It splits on the NAMED tokens from identity.ts, never on a heuristic: any rule
-// like "a standalone single letter" would have italicised every "I" in the first
-// paragraph. `\b` around an alternation of the exact tokens, so the capture
-// groups land on odd indices and everything else passes through as plain text.
-// landing/bio.test.ts holds the count to exactly one of each.
-const BIO_VAR_RE = new RegExp(`\\b(${BIO_VARIABLES.join('|')})\\b`, 'g')
+// THREE WORDS, THREE COLOURS (Emilie's pick, 2026-12-27): the pens the three
+// kinds of work already wear on /work. Practice for design, research for
+// technology, explorations for minds. The words only; the punctuation is ink.
+const PENS: Record<string, string> = {
+  design: 'var(--color-magenta-pen)',
+  technology: 'var(--color-cyan-pen)',
+  minds: 'var(--color-yellow-pen)',
+}
 
-function withVariables(para: string): ReactNode {
-  const parts = para.split(BIO_VAR_RE)
-  if (parts.length === 1) return para
-  return parts.map((part, i) =>
-    i % 2 === 1 ? (
-      <em key={i} className="italic">
+function inThreeColours(line: string): ReactNode {
+  return line.split(/\b(design|technology|minds)\b/).map((part, i) =>
+    PENS[part] ? (
+      <span key={i} style={{ color: PENS[part] }}>
         {part}
-      </em>
+      </span>
     ) : (
       part
     ),
@@ -383,72 +376,25 @@ export default function LandingCover() {
             block is bottom-anchored on lg, so the air stacks ABOVE it and the
             eye is left with somewhere to go. Centring it made the column look
             finished; low, it reads as the start of something. */}
-        <div className="flex shrink-0 flex-col lg:w-[470px] lg:justify-end lg:pb-[12vh] xl:w-[500px]">
-          <header className="flex flex-col">
-            {/* TIER 1 — name. THE NAME, ON THE WIDTH AXIS (Emilie,
-                2026-07-26; DL amendment 24): a round size condensed to
-                --wdth-fit rather than a fit-by-trial decimal. */}
-            <div className="flex items-center gap-3">
-              {/* THE MARK STANDS DOWN ON PHONES (Emilie, 2026-08-02: "the
-                  header pill and the name with the logo are too close to each
-                  other, so either we reorganize or remove it from somewhere in
-                  the phone version"). Measured at 390: the pill's bottom edge
-                  at 70px, this mark's top at 84px. Fourteen pixels, and the
-                  SAME cube on both sides of them, because the pill carries the
-                  mark as its home button. Two marks arguing over 14px is the
-                  collision; one of them is redundant, and it is this one, since
-                  the pill's is also the way home. From lg up the pill sits far
-                  from the name and both have earned their place. */}
-              <LogoMark size={40} className="hidden shrink-0 lg:block lg:size-[46px]" />
-              <h1
-                className="font-display text-[30px] font-semibold leading-[0.98] tracking-[0.01em] whitespace-nowrap text-[var(--lang-ink)] sm:text-[45px] lg:text-[46px]"
-                style={{ fontStretch: 'var(--wdth-fit)' }}
-              >
-                Emilie El Chidiac
-              </h1>
-            </div>
-
-            {/* TIER 2a — the role adjectives (signed G4; full ink since the
-                S2 council gate, ARCHIVO condensed since the width-axis gate).
-                THE ROLE LINE RETIRED here (Emilie's cut, 2026-07-27): the
-                title "Design Technology Architect" shipped above this row for
-                one build and she took it out, keeping the four adjectives as
-                the whole claim. It still names the site in the <title> tag and
-                on the /work footer. The council's ruling holds: this row rides
-                FULL INK, because at muted it read as decoration before
-                information. */}
-            <p
-              // ONE LINE ON A PHONE (Emilie, 2026-08-02). At 12px the four
-              // adjectives measure 360px against the 342px the column gives at
-              // 390, so they wrapped, and a role line that breaks mid-list
-              // reads as two half-claims. 11px measures 333px: it fits with 9px
-              // to spare and stays above the readable floor. Nothing below sm
-              // changes, and sm up is untouched at 14px.
-              className="mt-5 font-display text-[11px] leading-relaxed tracking-[0.04em] text-[var(--lang-ink)] lowercase sm:text-[14px]"
+        <div className="flex shrink-0 flex-col lg:w-[470px] lg:justify-end lg:pb-[12vh] xl:w-[500px] 2xl:w-[820px]">
+          {/* HER NAME AND HER SENTENCE, NOTHING ELSE (Emilie, 2026-12-27, from
+              about twenty drawn and tried on this page). The cube stands down,
+              since the header carries it at every width. The title does too: it
+              is in the tab, the footer, the share card and the first line of
+              /about. Type is tied to the height as well as the width, so a
+              short laptop never pushes the name under the menu. */}
+          <header>
+            <h1
+              className="-ml-[0.04em] font-display text-[62px] leading-[0.9] font-semibold tracking-[-0.025em] text-[var(--lang-ink)] sm:text-[88px] lg:text-[clamp(70px,min(7vw,13.5vh),134px)]"
               style={{ fontStretch: 'var(--wdth-fit)' }}
             >
-              {ADJECTIVES}
+              Emilie
+              <br />
+              El Chidiac
+            </h1>
+            <p className="mt-6 max-w-[17em] font-serif text-[25px] leading-[1.14] tracking-[-0.01em] text-balance text-[var(--lang-ink)] italic sm:text-[32px] lg:mt-8 lg:text-[clamp(26px,min(2.35vw,4.6vh),45px)]">
+              {inThreeColours(VOICE)}
             </p>
-
-            {/* TIER 2b — the positioning voice line, a warm-ink HANDWRITTEN
-                note (Emilie, 2026-07-09). It grows to 33px on lg: the doors
-                and the search left this column for the header, and the air
-                they freed is spent on the sentence, not left as a hole. */}
-            <p className="mt-3 font-hand text-[21px] leading-tight text-[var(--lang-hand-warm)] sm:whitespace-nowrap sm:text-[30.97px] lg:text-[33px]">
-              {VOICE}
-            </p>
-
-            {/* (THE RECOGNITION LINE RETIRED from the identity column at the
-                same cut. Her direction: "remove the MaCAD Awards 2026 line, if
-                anything make it more obvious in the card." So the award now
-                rides the WORK ITSELF — the phone's proof card and Sensi's tile
-                in the strip — where it is attached to the thing it recognises
-                instead of floating in the biography.)
-
-                (THE DOORS AND THE SEARCH LEFT TOO, 2026-07-27: they are the
-                sticky header's job now. The identity column is PURE IDENTITY,
-                which is why the hairline rule that used to separate the two
-                went with them: there is nothing left to separate.) */}
           </header>
 
           {/* The phone's belts ride INSIDE the identity column so the whole
@@ -716,7 +662,7 @@ function MindSection() {
       // `min-h-[86svh]` is back on phones with the drawing: the graph is a
       // ground again, and a ground needs a section tall enough to be one. It
       // went lg-only for the single build where the graph was a fixed band.
-      className="relative isolate mt-0 min-h-[86svh] overflow-hidden px-6 pt-8 pb-20 lg:mt-20 lg:flex lg:flex-col lg:justify-center lg:px-20 lg:pt-20 lg:pb-20 xl:px-24"
+      className="relative isolate mt-0 min-h-[54svh] overflow-hidden px-6 pt-8 pb-10 lg:mt-20 lg:flex lg:min-h-[86svh] lg:flex-col lg:justify-center lg:px-20 lg:pt-20 lg:pb-20 xl:px-24"
     >
       {/* THE GROUND. Full bleed behind everything in this section, no box, no
           border. It MOUNTS when the section is half a viewport in, and mounting
@@ -815,31 +761,24 @@ function MindSection() {
           reachable is worth more on a surface whose whole point is touching
           them. */}
       <div className="pointer-events-none relative lg:w-[400px] xl:w-[440px]">
+        {/* ONE THOUGHT, NOT THE ABOUT (Emilie, 2026-12-27). The full text moved
+            to /about, and saying it here too made the site introduce her twice.
+            What stays is the one line that belongs to a drawing of a mind. */}
         <h2 id="bio-heading" className={KICKER}>
-          About
+          On my mind
         </h2>
-        {/* SIGNED, all four paragraphs (Emilie 2026-08-06). One to three from
-            2026-07-29, the closing paragraph written by her at round 7. */}
-        {BIO.map((para, i) => (
-          <p
-            key={i}
-            className="prose-rag mt-4 font-serif text-[17px] leading-relaxed text-[var(--lang-ink)] tall:text-[19px]"
-          >
-            {withVariables(para)}
-          </p>
-        ))}
-        {/* TRIED IN CAVEAT AND REVERTED (Emilie, 2026-08-05). Her idea, rendered
-            at 17/19px and judged live: it read well and kept its contrast, but
-            the wink sits 100px below it in the same face at 16px, so the page
-            ended with two handwritten asides separated by a mono legend and
-            neither one owned the moment. Handwriting stays the voice line and
-            the margin note. Her call: "revert to mono". */}
-        <p className="mt-6 font-mono text-micro tracking-[0.14em] text-[var(--lang-ink-muted)] uppercase">
-          This is what&apos;s on my mind ·{' '}
-          <Link to="/contact" viewTransition className={`pointer-events-auto ${RED_LINK}`}>
-            {/* &nbsp; so the arrow can never widow onto its own line (it did
-                at 390, measured 2026-08-20). Same words, unbreakable join. */}
-            What&apos;s in yours?&nbsp;&gt;
+        <p className="prose-rag mt-4 font-serif text-[17px] leading-relaxed text-[var(--lang-ink)] tall:text-[19px]">
+          {CURIOSITY}
+        </p>
+        <p className="prose-rag mt-4 font-serif text-[17px] leading-relaxed text-[var(--lang-ink)] italic tall:text-[19px]">
+          {ON_MY_MIND}{' '}
+          <Link to="/about#write" viewTransition className={`pointer-events-auto whitespace-nowrap ${RED_LINK}`}>
+            {ASK}
+          </Link>
+        </p>
+        <p className="mt-6 font-mono text-label tracking-[0.14em] uppercase">
+          <Link to="/about" viewTransition className={`pointer-events-auto ${RED_LINK}`}>
+            More about me&nbsp;&gt;
           </Link>
         </p>
 

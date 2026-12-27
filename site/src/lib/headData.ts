@@ -69,20 +69,15 @@ const DEFAULT_OG_ALT =
 // 2026-07-13) + the pillar's line (SIGNED as interim 2026-07-13; S5 still
 // writes the definitive pillar copy). Standard-vocabulary keywords in
 // natural prose; verbs score / model, never measure; no em dashes.
-// draftCopy: '/contact' is NEW (2026-07-28) and unsigned. The old /about line
-// described a person, which the landing now does; this one describes what the
-// page is actually for, so a search result promises what the page delivers.
+// draftCopy: '/about' is NEW (2026-12-27) and unsigned. It says what is on the
+// page, so a search result promises what the page delivers.
 const PAGE_DESCRIPTIONS: Record<string, string> = {
   '/work':
     'Selected computational design and design-technology work by Emilie El Chidiac: comfort copilots, neuroarchitecture tools, and parametric studies, each linked to its live app, repo, or writeup.',
   '/thoughts':
     'Short essays by Emilie El Chidiac on neuroarchitecture, computational design, and behavior information modeling: the thinking behind the tools.',
-  '/contact':
-    'Get in touch with Emilie El Chidiac, Design Technologist: email, LinkedIn, GitHub, and the portfolio and CV as PDFs.',
-  // 2026-12-04: "AI-assisted tools" left this line the day "AI-assisted" left
-  // the CV it describes; "applied AI prototypes" is what the page now shows.
-  '/cv':
-    'The CV of Emilie El Chidiac, Design Technologist: computational design, applied AI prototypes and neuroarchitecture research. Download the PDF.',
+  '/about':
+    'About Emilie El Chidiac, Design Technologist: what she works on, where she studied and practiced, and how to write to her.',
   // draftCopy: NEW at the rights pass (2026-07-30), unsigned. Says what the
   // page is for without pretending to be a legal document, and carries no
   // keyword freight: nobody is searching for this page, it just has to be
@@ -96,8 +91,7 @@ const PAGE_DESCRIPTIONS: Record<string, string> = {
 const PAGE_TITLES: Record<string, string> = {
   '/work': 'Work' + SUFFIX,
   '/thoughts': 'Thoughts' + SUFFIX,
-  '/cv': 'CV' + SUFFIX,
-  '/contact': 'Contact' + SUFFIX,
+  '/about': 'About' + SUFFIX,
   // The h1's words, so the tab and the page agree (draft until she signs it).
   '/rights': 'The small print' + SUFFIX,
   [PILLAR_PATH]: PILLAR_PHRASE + SUFFIX,
@@ -159,7 +153,7 @@ function graph(...nodes: Record<string, unknown>[]): Record<string, unknown> {
 }
 
 function pageNode(
-  type: 'WebPage' | 'CollectionPage' | 'ProfilePage' | 'ContactPage',
+  type: 'WebPage' | 'CollectionPage' | 'ProfilePage' | 'AboutPage',
   canonical: string,
   name: string,
   description: string,
@@ -324,15 +318,12 @@ export async function headForRoute(pathname: string): Promise<RouteHead> {
   }
 
   if (PAGE_TITLES[path]) {
-    // ContactPage is the schema.org type for exactly this page (2026-07-28).
-    // It was ProfilePage while the route was /about and carried the bio; the
-    // bio lives on the landing now, so ProfilePage would describe the wrong
-    // document and the landing is the honest profile.
-    // /rights is a WebPage like /cv: a document, not a collection of anything.
+    // AboutPage is the schema.org type for exactly this page. /rights is a
+    // WebPage: a document, not a collection of anything.
     const type =
-      path === '/contact'
-        ? 'ContactPage'
-        : path === '/cv' || path === '/rights'
+      path === '/about'
+        ? 'AboutPage'
+        : path === '/rights'
           ? 'WebPage'
           : 'CollectionPage'
     return {

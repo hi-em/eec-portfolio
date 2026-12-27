@@ -24,19 +24,19 @@ npm run videos   # re-encode the demo videos (ffmpeg, per-item crop filters)
 | Route | What it is |
 |---|---|
 | `/` | the landing: an SVG mind graph, every node a door |
-| `/work` | the index. 21 projects as ink plates that reveal their cover on hover |
+| `/work` | the index. 23 projects as ink plates that reveal their cover on hover |
 | `/work/:id` | a project page. One spine: what, why, how, what came of it |
 | `/thoughts` | the essays, laid out as a neural world |
 | `/thoughts/:id` | one essay |
 | `/behavior-information-modeling` | the pillar page for the term |
-| `/cv`, `/contact` | the record and the ways in. `/cv` prints |
+| `/about` | the text, the short record and the way to write. `/contact` and `/cv` forward here |
 | `/rights` | ownership, credit and what the site collects. Linked from the footline only |
 | `/print/book`, `/print/cv` | the print surfaces the build renders to PDF |
 
 ## How it stays consistent
 
 **One registry.** Everything dated (projects, essays, milestones, awards) is a single entry in
-[`site/src/data/registry.ts`](site/src/data/registry.ts). The index, the world, the CV timeline
+[`site/src/data/registry.ts`](site/src/data/registry.ts). The index, the world
 and the printed book all read from it, so `/work` and the book's index page cannot drift apart.
 Adding work means adding one registry entry plus a content file in
 [`site/src/content/projects/`](site/src/content/projects/).

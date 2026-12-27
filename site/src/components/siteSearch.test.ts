@@ -14,11 +14,12 @@ import { hasSiteSearch } from './SiteSearch'
 import { PROJECT_IDS, PUBLIC_ROUTES, THOUGHT_IDS } from '../lib/routes'
 import { PILLAR_PATH } from '../lib/pillar'
 
-// The five she named on 2026-08-06, plus the thought leaves she added later the
+// The rooms she named on 2026-08-06 (/cv and /contact are one page, /about,
+// since 2026-12-27), plus the thought leaves she added later the
 // same day ("we can also have the jump bar here as well") once their four nav
 // verbs had moved into the drawer and freed the header line. Anything else
 // public is the small print or a document, and deliberately carries no search.
-const ROOMS_WITH_SEARCH = ['/', '/work', '/thoughts', '/cv', '/contact']
+const ROOMS_WITH_SEARCH = ['/', '/work', '/thoughts', '/about']
 
 describe('the site search', () => {
   it('is in every room Emilie named, and only those', () => {
@@ -62,7 +63,7 @@ describe('the site search', () => {
   })
 
   it('does not leak onto an address the site does not own', () => {
-    for (const junk of ['/worked', '/workshop', '/cv/print', '/nope', '/contactless']) {
+    for (const junk of ['/worked', '/workshop', '/about/print', '/nope', '/aboutness']) {
       expect(hasSiteSearch(junk), junk).toBe(false)
     }
   })
