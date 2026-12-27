@@ -538,6 +538,7 @@ const FAMILY_RE = /Archivo|Source[- ]?Serif|Martian[- ]?Mono|Caveat|^\d{1,2}pt\b
 // 20 is the index title, RULED at 20 (her F ruling, 2026-08-19, after seeing
 // both: 20pt stays, the page got air between its two sections instead);
 // Source Serif 7.6 is the index dek her G ruling wired.
+// Page two only (2026-12-27): Source Serif 32 is its three big words.
 const SIZE_ALLOW = [
   { key: /Archivo/, sizes: [8, 10, 20, 26, 38] },
   { key: /Martian[- ]?Mono/, sizes: [5.6, 6.2, 7.5] },
@@ -546,7 +547,7 @@ const SIZE_ALLOW = [
   // line (her C pick at the about-page audit, 2026-08-19).
   // 14 joined 2026-08-20 (her ruling): the plate question's own rung —
   // the scale had nothing between the dek's 11.5 and the title-sized 20.
-  { key: /./, sizes: [7.6, 9, 10, 11.5, 14, 20] }, // Source Serif 4 + its optical instances
+  { key: /./, sizes: [7.6, 9, 10, 11.5, 14, 20, 32] }, // Source Serif 4 + its optical instances
 ]
 const COLOR_ALLOW = new Set([
   '#16181d', '#565b63', '#8a919c', '#f5f6f7', // ink · muted · faint · ground

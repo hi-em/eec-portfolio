@@ -63,6 +63,11 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* A sentence that is only true on the site (a pointer to the card's gallery)
+   stays out of the book. The project text itself is shared. */
+.pr-page .screen-only {
+  display: none;
+}
 /* ---- The page box -------------------------------------------------------
    Exact A4 boxes; overflow hidden + break-after keep Chrome from minting
    the classic blank trailing page. Everything on the page positions
@@ -1028,174 +1033,110 @@
   position: relative;
   height: 100%;
 }
-/* THE MASTHEAD IS TWO FLOORS (her C pick, 2026-08-19, from three drawn
-   options at the about-page audit): ABOUT as a mono kicker at the frame —
-   the same register as WHO and IN THIS BOOK, so the page label stops
-   outranking the page's content — and the VOICE as the headline underneath.
-   The name and the roles line are gone: the name repeated the cover one page
-   after the cover, the roles broke her standing rule that the book names no
-   role. The 26pt display word stays the INDEX's grammar; this page traded
-   it knowingly. */
-.pr-about__meta {
+/* ---- The about page: a third and two thirds (Emilie, 2026-12-27) ---------
+   Left, her sentence with its three words big and in their pens, and the two
+   lines about her on the floor of the column. Right, the contents as thin rows,
+   the way the site's own About lists her record.
+   AIR IS THE POINT (her ruling the same day: "same composition but the left side
+   smaller text and more spacing between the two sections and clear margins and
+   inset space"). The content sits 30mm in from the sides and the top while the
+   foot stays on the book's 12mm frame; 52mm separate the two columns, and the
+   rows carry 3mm of their own inside their rules. Do not grow it back to fill
+   the sheet. */
+.pr-about__left,
+.pr-about__right {
   position: absolute;
-  left: 12mm;
-  top: 12mm;
-  margin: 0;
+  top: 30mm;
+  bottom: 44mm;
+  display: flex;
+  flex-direction: column;
 }
-/* THE HEADLINE. Serif italic at 20pt — a size that exists nowhere else in
-   the book and is sanctioned for exactly this line (the type-law allowlist
-   carries it by name). 26.25pt leading = 35px, the whole-pixel law. */
+.pr-about__left {
+  left: 30mm;
+  width: 64mm;
+}
+.pr-about__right {
+  left: 146mm;
+  right: 30mm;
+}
 .pr-about__stand {
-  position: absolute;
-  left: 12mm;
-  top: 18.5mm;
-  width: 240mm;
-  margin: 0;
+  margin: 5mm 0 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 20pt;
-  line-height: 26.25pt;
+  font-weight: 400;
+  font-size: 11.5pt;
+  line-height: 16.5pt; /* 22px */
   color: var(--pr-ink);
 }
-.pr-about__cols {
-  position: absolute;
-  left: 12mm;
-  right: 12mm; /* the uniform frame (2026-08-19); was 18 */
-  /* THE MIDDLE, BY HER RULING (2026-08-19), re-derived for the two-floor
-     masthead (her C pick): the masthead now ends ~28, the rule sits at 198,
-     the columns' content runs ~100: 28 + (170 - 100) / 2 = 63. */
-  top: 63mm;
-  /* 18mm: the columns end 6mm clear of the foot rule, which moved to 198mm
-     with the 12mm frame (was rule 196 / clearance from bottom: 20mm). */
-  bottom: 18mm;
-  display: grid;
-  /* 1fr, not a fixed 174mm (her ruling, 2026-08-19: "the page numbers all
-     the way touch the margins"). The old fixed width summed to the OLD 267mm
-     measure; when the frame widened to 273 the contents rows stopped 6mm
-     short of the margin and the leaders' numbers hung in the air. 1fr fills
-     whatever the frame is, so the numbers land ON the 12mm line like the
-     folio below them — and the next margin change cannot re-break it. */
-  grid-template-columns: 81mm 1fr;
-  column-gap: 12mm;
+/* 32pt: the type-law allowlist carries it for these three lines only. */
+.pr-about__word {
+  display: block;
+  margin-left: -0.03em; /* the italic's own side bearing, back on the margin */
+  font-size: 32pt;
+  line-height: 36pt; /* 48px */
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
-.pr-about__ch {
-  font-family: var(--font-mono);
-  font-size: 7.5pt; /* the mono floor, which this page used to sit under */
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--pr-ink-muted);
-  margin: 0 0 4mm;
+.pr-about__after {
+  display: block;
+  margin-top: 3.5mm;
+}
+.pr-about__bios {
+  margin-top: auto;
 }
 .pr-about__bio {
   font-family: var(--font-serif);
   font-size: 9pt;
-  line-height: 13.5pt; /* 18px exactly, the body's own leading */
-  margin: 0 0 3mm;
+  line-height: 13.5pt; /* 18px */
+  text-wrap: pretty; /* no short last line */
+  margin: 0;
 }
-/* A contents line: the parti, the title, a dotted leader, the page. The leader
-   is what makes a list of eight read as a contents rather than as another
-   column of names. */
+.pr-about__bio + .pr-about__bio {
+  margin-top: 3mm;
+}
+.pr-about__list {
+  flex: 1;
+  margin-top: 5mm;
+  display: flex;
+  flex-direction: column;
+  /* No closing rule: the last row is a quiet one and the air closes it. */
+}
 .pr-about__row {
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: 3mm;
-  /* 10.6mm put the closing line's baseline 1mm off the foot rule, which is not
-     clearance, it is a collision waiting for one more character. 10mm leaves
-     6mm and costs the parti half a millimetre. Measured on the built page. */
-  height: 10mm;
-}
-.pr-about__row--rest {
-  margin-top: 4mm;
-}
-/* The gloss under the contents (Emilie, 2026-08-18): the one place the origin
-   stamps are expanded. Quiet on purpose. */
-.pr-about__gloss {
-  margin: 3.4mm 0 0;
-  font-size: 6.2pt;
-  letter-spacing: 0.08em;
-  line-height: 9.75pt; /* 13px exactly: 1.6 asked for 9.92pt = 13.2px */
+  gap: 5mm;
+  padding: 0 3mm;
+  border-top: 0.5pt solid #c8ccd2;
 }
 .pr-about__ti {
+  flex: 1;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 10pt;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
-/* The closing line has no parti, so it is indented by one to keep every title
-   on the same left edge. */
 .pr-about__row--rest .pr-about__ti {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
+  font-size: 10pt;
+  letter-spacing: 0;
   color: var(--pr-ink-muted);
-  white-space: normal;
-  margin-left: 20.8mm;
 }
-/* The origin stamp sits between the title and the leader, so the leader still
-   runs to the folio and the row keeps one continuous line to follow. It is set
-   in the index's own grammar (mono, muted, uppercase in the data) rather than
-   a new one: the same stamp, in the same voice, at both ends of the book. */
 .pr-about__origin {
-  margin-left: 2.4mm;
   white-space: nowrap;
 }
-/* THE LEADER IS DRAWN IN SVG, AND THAT IS NOT A STYLE CHOICE (2026-08-16).
-   She asked for "plain points" instead of the browser's dotted border, whose
-   dot rhythm is not controllable and at 0.5pt read as a grey smear. The first
-   attempt used a radial-gradient background, which LOOKED right and was a real
-   regression she caught on sight: it printed pixelated.
-   ⚠ A CSS GRADIENT IS NOT VECTOR IN A PDF. Chrome cannot express one in PDF
-   drawing operators, so it rasterises it — and it does so as a TILING PATTERN
-   whose paint is a full-sheet 842x595px RGB image plus an alpha SMask, one per
-   leader. Nine rows meant nine whole-page bitmaps, 90,916 bytes, at an
-   effective 72dpi on a sheet that prints at 300. Measured in the built file,
-   which also showed page 2's vector drawing count collapsing from 325 to 61.
-   The same trap waits for box-shadow, filter and backdrop-filter — which is
-   why the greyscale proof route no longer uses one either, and why the build
-   now runs a raster census over the drawn pages.
-   So the dots are geometry: a stroked line with a round cap and a zero dash
-   length, the vector idiom for a row of points, with the period and the dot
-   size both explicit.
-   ⚠ AND IT IS NOT FREE, which an earlier version of this comment got wrong in
-   both directions. Chrome does not emit a PDF dash array for stroke-dasharray;
-   it expands the dashes into EXPLICIT GEOMETRY, one four-curve circle per dot.
-   At the first spacing that was 2,162 dots, and it took page 2's content
-   stream from 133,510 to 609,250 bytes. The gap is 4pt rather than 2.4pt
-   because she picked it off three printed proofs: ~1,300 dots, and the row
-   still reads as points rather than as a rule. The FILE is smaller than before
-   the pass regardless (these streams Flate-compress), but the geometry is real
-   and the next person reaching for a finer dot should know what it costs. */
-.pr-about__leader {
-  flex: 1;
-  align-self: center;
-  margin: 0 2.4mm;
-  min-width: 6mm;
-  height: 1pt;
+.pr-about__page {
+  width: 9mm;
+  text-align: right;
 }
-.pr-about__leader svg {
-  display: block;
-  width: 100%;
-  height: 1pt;
-  overflow: visible;
-}
-.pr-about__leader line {
-  stroke: var(--pr-ink-muted);
-  stroke-width: 0.5pt;
-  stroke-linecap: round;
-  /* A zero-length dash with a round cap paints a dot of the stroke's own
-     diameter; the gap is the period. 4pt is her pick off three printed proofs
-     (2.4 / 4 / 6), and it is ~40% less geometry than 2.4. */
-  stroke-dasharray: 0 4pt;
-}
-/* HER INK, at 18.7 x 10.5mm. ⚠ THE SLOT IS THE ARTIFACT'S OWN ASPECT, 160 x 90.
-   An earlier build made it a 5.4mm SQUARE, and because an SVG defaults to
-   preserveAspectRatio="meet" every parti fitted itself into that box at 5.4 by
-   3mm and printed as a speck. A mark has to be given the shape it was drawn in.
-   align-items: center on the row does the vertical, so a glyph never sits on a
-   text baseline it has no business sitting on. */
+/* HER INK. ⚠ THE SLOT IS THE ARTIFACT'S OWN ASPECT, 160 x 90: a square slot
+   prints every parti as a speck, because an SVG fits itself inside. */
 .pr-about__parti {
-  flex: 0 0 17.8mm;
-  height: 10mm;
+  flex: 0 0 11.7mm;
+  height: 6.6mm;
 }
 .pr-about__parti .pr-art {
   width: 100%;

@@ -121,18 +121,6 @@ function threadOf(slug: string): { label: string; href?: string } | undefined {
   return { label, href: note.note ? `${ORIGIN}${note.note.route}` : undefined }
 }
 
-// The contents-row leader. Geometry, never a gradient: see .pr-about__leader
-// in print.css for why a CSS gradient prints as a bitmap here.
-function PrLeader() {
-  return (
-    <span className="pr-about__leader" aria-hidden="true">
-      <svg preserveAspectRatio="none" focusable="false">
-        <line x1="0" y1="50%" x2="100%" y2="50%" />
-      </svg>
-    </span>
-  )
-}
-
 // THE COVER, settled over three rounds (Emilie, 2026-08-11 and 12). It is the
 // landing mind graph, and every mark is drawn in ITS OWN CATEGORY INK; the
 // eight projects that hold pages sit larger, and nothing is numbered.
@@ -233,15 +221,22 @@ const BOOK_TITLE_BY_ROUTE = new Map(
   BOOK_SPREADS.map(d => [`/work/${d.entry.id}`, d.master.title]),
 )
 
-// ONE LABEL MOVES (her pick 3 off a drawn board, the book swap v2,
-// 2026-09-30). Codependent's mark lands a few units from lEgoarCh's, so the two
-// names printed on top of each other. The 12 Aug rule (every name centred ABOVE
-// its mark, the one direction nothing else uses) stands for the other seven;
-// this one name sits BELOW its mark, clear of lEgoarCh above and of A
-// Ballooning Market's name below. Keyed by route, like the titles.
-const LABEL_BELOW = new Set(['/work/codependent'])
+// THREE LABELS SIT BESIDE THEIR MARKS (the book review, 2026-12-27; supersedes
+// the one-label-below of 2026-09-30). Codependent, lEgoarCh and A Ballooning
+// Market land within a few units of each other, so with every name centred above
+// or below its mark the three stacked into one block. Codependent now reads to
+// the left of its dot, the other two to the right of theirs. The other five keep
+// the 12 Aug rule, centred above. Keyed by route, like the titles.
+const LABEL_SIDE: Record<string, 'left' | 'right'> = {
+  '/work/codependent': 'left',
+  '/work/legoarch': 'right',
+  '/work/ballooning': 'right',
+}
 function labelAt(n: { x: number; y: number; sheetRoute?: string }) {
-  return LABEL_BELOW.has(n.sheetRoute ?? '') ? { x: n.x, y: n.y + 20 } : { x: n.x, y: n.y - 12 }
+  const side = LABEL_SIDE[n.sheetRoute ?? '']
+  if (side === 'left') return { x: n.x - 12, y: n.y + 4, anchor: 'end' as const }
+  if (side === 'right') return { x: n.x + 13, y: n.y + 4, anchor: 'start' as const }
+  return { x: n.x, y: n.y - 12, anchor: 'middle' as const }
 }
 
 /** Is this node one of the eight the book holds a pair for? */
@@ -363,12 +358,17 @@ function MindGraphArt({ ink, marked = false }: { ink: string; marked?: boolean }
             <text
               x={labelAt(n).x}
               y={labelAt(n).y}
-              textAnchor="middle"
+              textAnchor={labelAt(n).anchor}
               fontFamily="var(--font-display)"
               fontSize={11.5}
               fontWeight={500}
               letterSpacing={-0.1}
               fill={paint}
+              // The threads stop short of a name instead of running through it.
+              stroke="#ffffff"
+              strokeWidth={4}
+              strokeLinejoin="round"
+              paintOrder="stroke"
             >
               {BOOK_TITLE_BY_ROUTE.get(n.sheetRoute ?? '') ?? n.label}
             </text>
@@ -424,8 +424,8 @@ function Cover() {
             {NAME.toUpperCase()}
           </h1>
           {/* draftCopy: structural, and her words. */}
-          <p className="pr-mono" style={{ margin: '7mm 0 0', color: anno, letterSpacing: '0.15em' }}>
-            SELECTED WORK · PORTFOLIO 2026
+          <p className="pr-mono" style={{ margin: '10mm 0 0', color: anno, letterSpacing: '0.15em' }}>
+            SELECTED WORK · PORTFOLIO 2027
           </p>
         </div>
         {/* The emblem sits CENTRED OVER the URL (Emilie, 2026-08-12), not
@@ -1123,99 +1123,99 @@ function IndexPage({ side }: { side: PageSide }) {
 
 /* THE BOOK'S ABOUT PAGE. The words are her one text (landing/identity.ts), the
    same as /about and LinkedIn; the record lives at /about and not on this page. */
+// THE THREE WORDS, BIG (Emilie, 2026-12-27: option D off a drawn board, "but the
+// left side is a third"). Her first sentence is still printed whole and once; the
+// three words are only set on their own lines, in the three pens the landing gives
+// them. If the sentence ever loses that shape it prints plain rather than broken.
+const WORD_INK: Record<string, string> = {
+  design: LENS_INK.p!,
+  technology: LENS_INK.c!,
+  minds: LENS_INK.e!,
+}
+function AboutStatement() {
+  const m = ABOUT.what.match(/^(.*?) (design, )(technology )(and minds:) (.*)$/)
+  if (!m) return <>{ABOUT.what}</>
+  const [, before, ...rest] = m
+  const after = rest.pop()
+  return (
+    <>
+      {before}{' '}
+      {rest.map(line => (
+        <span className="pr-about__word" key={line}>
+          {line.split(/\b(design|technology|minds)\b/).map((part, i) =>
+            WORD_INK[part] ? (
+              <span key={i} style={{ color: WORD_INK[part] }}>
+                {part}
+              </span>
+            ) : (
+              part
+            ),
+          )}
+        </span>
+      ))}{' '}
+      <span className="pr-about__after">{after}</span>
+    </>
+  )
+}
+
 function AboutPage() {
   return (
     <A4Page outline="About">
       <div className="pr-about">
-        {/* THE VOICE LEADS (her C pick at the about-page audit, 2026-08-19,
-            from three drawn options). The masthead had stacked four floors of
-            type for two floors of information: the name repeated the cover a
-            page after the cover, and the roles line broke her own standing
-            rule that the book names no role. Both are GONE. "About" drops to
-            the mono kicker register — the same voice as WHO and IN THIS BOOK
-            below it — and the page's real headline, her one-line claim, takes
-            the masthead at size. The word "About" survives for the bookmark
-            panel via data-outline, so the chapter row does not change. */}
-        <p className="pr-about__meta pr-kicker">About</p>
-        <h2 className="pr-about__stand">{ABOUT.what}</h2>
-
-        {/* data-must-fit: the page probe only sees content pushed past the SHEET,
-            and this column is absolutely positioned inside a box that is 20mm
-            short of it — so a ninth contents row could run through the foot rule
-            and print over it while the A4 box stayed exactly A4. Measured on its
-            own terms instead. */}
-        <div className="pr-about__cols" data-must-fit>
-          <div>
-            <p className="pr-about__ch">Who</p>
-            {/* The sentence above is the text's first; these follow it, and its
-                last line closes the book. Nothing is printed twice. */}
+        {/* A THIRD FOR HER, TWO THIRDS FOR THE WORK. The old page stacked a small
+            headline over two columns; this one is two columns from the top, each
+            with its mono label, the way the site's own About and first screen
+            read. No name and no role: the cover has the name, the book has no
+            role. data-must-fit because both columns are absolutely placed: an
+            overlong one would print over the foot rule with the sheet still A4. */}
+        <div className="pr-about__left" data-must-fit>
+          <p className="pr-kicker" style={{ margin: 0 }}>About</p>
+          <h2 className="pr-about__stand">
+            <AboutStatement />
+          </h2>
+          <div className="pr-about__bios">
             {[ABOUT.how, ABOUT.hike].map((para) => (
               <p className="pr-about__bio" key={para}>
                 {para}
               </p>
             ))}
           </div>
-          <div>
-            <p className="pr-about__ch">In this book</p>
+        </div>
+
+        <div className="pr-about__right" data-must-fit>
+          <p className="pr-kicker" style={{ margin: 0 }}>In this book</p>
+          <div className="pr-about__list">
             {BOOK_SPREADS.map((d, i) => (
               // A CONTENTS ROW POINTS INSIDE THE BOOK, not out at the site
-              // (2026-08-16): the row already carries a page number, and a
-              // contents line that opens a browser instead of turning to
-              // page 09 would be answering a question nobody asked. The
-              // plate’s own footer is the way out to the live work.
+              // (2026-08-16): the row already carries a page number. The plate's
+              // own footer is the way out to the live work.
               <PrLink
                 key={d.master.slug}
                 href={`#${plateAnchor(d.master.slug)}`}
                 className="pr-about__row"
               >
-                {/* HER INK (option 03·B). Each of the eight carries its own
-                    parti, the same drawing the index page gives all twenty-one
-                    seventeen pages later. The mark sits BESIDE the name it
-                    belongs to, which is what makes it a key rather than
-                    decoration: the rejected 03·C ran them as a band across the
-                    shoulder, where they floated free of their titles. */}
-                {/* ⚠ THE .pr-art WRAPPER IS LOAD-BEARING, not decoration.
-                    Every shape in an artifact carries a class (ln, th, dt, ac)
-                    and print.css styles them as `.pr-art .ln` and so on. Drawn
-                    without the wrapper the selectors never match, so the shapes
-                    fall back to the SVG default of FILLED BLACK WITH NO STROKE
-                    and eight line drawings print as eight solid blobs. It looked
-                    like an icon-size problem for a whole round and was a missing
-                    div. The index page has always had it, which is why the same
-                    drawings are correct seventeen pages later. */}
+                {/* ⚠ THE .pr-art WRAPPER IS LOAD-BEARING: print.css styles every
+                    shape as `.pr-art .ln` and so on, and without it the line
+                    drawings print as solid black blobs. */}
                 <span className="pr-about__parti">
                   <div className="pr-art">{WORK_ARTIFACTS[d.entry.id]}</div>
                 </span>
                 <span className="pr-about__ti">{d.master.title}</span>
-                {/* THE ORIGIN JOINS THE CONTENTS (Emilie, 2026-08-16). Six of
-                    the eight plates are MaCAD and the two with a client sit at
-                    pages 15 and 17, so a reader skimming page two met eight
-                    titles that all looked like the same kind of thing. The
-                    index has always printed this stamp under every tile; the
-                    front of the book simply was not doing what the back does.
-                    Her ruling in the same breath: the ORDER does not move. The
-                    practice pages stay last, because they are the closing
-                    answer to "has she done this for real" rather than the
-                    opening claim. This only lets a reader SEE that the answer
-                    is in there, seventeen pages before they reach it. */}
+                {/* The origin tells the practice pages from the MaCAD ones,
+                    seventeen pages before a reader reaches them (2026-08-16). */}
                 <span className="pr-mono pr-mono--muted pr-about__origin">{d.entry.origin}</span>
-                <PrLeader />
-                <span className="pr-mono pr-mono--muted">{String(3 + i * 2).padStart(2, '0')}</span>
+                <span className="pr-mono pr-about__page">{String(3 + i * 2).padStart(2, '0')}</span>
               </PrLink>
             ))}
             <PrLink href={`#${INDEX_ANCHOR}`} className="pr-about__row pr-about__row--rest">
+              <span className="pr-about__parti" />
               <span className="pr-about__ti">Everything else, and the thoughts</span>
-              <PrLeader />
-              <span className="pr-mono pr-mono--muted">{BOOK_PAGE_COUNT - 1}</span>
+              <span className="pr-mono pr-about__page">{BOOK_PAGE_COUNT - 1}</span>
             </PrLink>
           </div>
         </div>
 
         <div className="pr-about__rule" />
-        {/* Round 4 (2026-08-19): the about joins the book-wide foot structure
-            — link left (underlined like every project link; "THE FULL
-            RECORD" label removed by her ruling), folio right. The gloss
-            legend stays gone (round 3). */}
         <div className="pr-about__foot">
           <span className="pr-mono pr-mono--muted">
             <PrLink href={`${ORIGIN}/about`}>{SITE}/about</PrLink>
@@ -1280,7 +1280,7 @@ function Colophon() {
             live here; the site link still reaches from the cover and the
             index foot, so the guard’s colophon assertions (mailto, LinkedIn,
             GitHub) are untouched. */}
-        <span className="pr-mono pr-mono--muted">© EMILIE EL CHIDIAC 2026</span>
+        <span className="pr-mono pr-mono--muted">© EMILIE EL CHIDIAC 2027</span>
       </div>
     </A4Page>
   )

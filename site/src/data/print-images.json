@@ -15,10 +15,10 @@
       }
     },
     "neurospace": {
-      "compare": {
-        "file": "assets/print/neurospace/compare-print.jpg",
+      "compare-whole": {
+        "file": "assets/print/neurospace/compare-whole-print.jpg",
         "w": 1800,
-        "h": 1013
+        "h": 956
       }
     },
     "lungs": {
@@ -142,24 +142,24 @@
       }
     },
     "huddle": {
+      "wasp-growth": {
+        "file": "assets/print/huddle/wasp-growth-grid.jpg",
+        "w": 675,
+        "h": 428
+      },
       "global-index": {
         "file": "assets/print/huddle/global-index-grid.jpg",
-        "w": 806,
-        "h": 411
-      },
-      "perspective-1": {
-        "file": "assets/print/huddle/perspective-1-grid.jpg",
-        "w": 737,
-        "h": 411
+        "w": 839,
+        "h": 428
       },
       "perspective-2": {
         "file": "assets/print/huddle/perspective-2-grid.jpg",
-        "w": 737,
-        "h": 411
+        "w": 766,
+        "h": 428
       },
-      "wasp-growth": {
-        "file": "assets/print/huddle/wasp-growth-grid.jpg",
-        "w": 1161,
+      "section": {
+        "file": "assets/print/huddle/section-grid.jpg",
+        "w": 1454,
         "h": 736
       }
     },

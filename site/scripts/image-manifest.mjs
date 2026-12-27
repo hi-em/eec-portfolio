@@ -181,7 +181,7 @@ export const MANIFEST = {
       alt: 'The rules, drawn by the app’s own solver: each slider, what it does to the membrane, and the score dimension it feeds',
     },
     {
-      src: 'academic/iaac/neurospace/v2/diagram-formfinding.png', role: 'gallery', name: 'the-form-finding', quality: 90, frame16x9: true, bg: '#ffffff',
+      src: 'academic/iaac/neurospace/v2/diagram-formfinding-space.png', role: 'gallery', name: 'the-form-finding', quality: 90, frame16x9: true, bg: '#ffffff',
       alt: 'How the space finds its shape: the net, what is fixed, one node’s pulls cancelling, and the solve relaxing sweep by sweep',
     },
     {
@@ -428,7 +428,7 @@ export const MANIFEST = {
       alt: 'Aerial render of the Bab al-Luq block, the settled balloon roof filling the historic iron frame with color',
     },
     {
-      src: 'academic/iaac/ballooning-market/blog/image-231.png', role: 'gallery', name: 'exploded-layers',
+      src: 'academic/iaac/ballooning-market/blog/image-231-clean.png', role: 'gallery', name: 'exploded-layers',
       alt: 'Exploded layer diagram of the pneumatic occupation: historic iron frame, spine tunnel, and the inflated balloon roof',
     },
     {
@@ -462,7 +462,7 @@ export const MANIFEST = {
     },
     {
       src: 'academic/iaac/ballooning-market/enhanced/4k/market-plan-annotated-sketch-4k.png', role: 'gallery', name: 'plan-sketch',
-      alt: 'Market, flow and light in watercolour plan: the balloons carve pockets, a slow market loop, the bridge above',
+      alt: 'Market, flow and light in watercolor plan: the balloons carve pockets, a slow market loop, the bridge above',
     },
   ],
   // S4b · THE FIVE (2026-07-14): sources are Emilie’s public IAAC blog posts,

@@ -59,6 +59,12 @@ const PX_PER_MM = GRID_DPI / 25.4
 // Declaring their originals here restores the bake and keeps the reason
 // written down next to the exception.
 const BOOK_ONLY = {
+  // The Huddle's section sheet, page 12's lead since 2026-12-27. Not on the site.
+  'huddle/section': 'academic/iaac/huddle/blog/25.jpg',
+  // The comparison screenshot with its own background carried 228px further left,
+  // so the plate's 145 x 77 shape holds all of it: the plain 16:9 capture lost
+  // the panel's title and the toolbar (2026-12-27). The site keeps the original.
+  'neurospace/compare-whole': 'academic/iaac/neurospace/v2/compare-whole.png',
   'lungs/tower': 'academic/iaac/lungs/Lungs_Hero1.png',
   // The mirroring board: an 8001px process sheet the SITE has never shown, and
   // the only asset in the project that states its whole idea, an aircraft's

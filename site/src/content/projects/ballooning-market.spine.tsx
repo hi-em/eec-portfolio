@@ -68,7 +68,7 @@ const spine: ProjectSpine = {
   outcome: (
     <>
       In the first simulation runs the balloons passed through one another: zero self-collision. The next
-      ones clipped through the iron columns. Both are in the gallery.
+      ones clipped through the iron columns.<span className="screen-only"> Both are in the gallery.</span>
     </>
   ),
 }

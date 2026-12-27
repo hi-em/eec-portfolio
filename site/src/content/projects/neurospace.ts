@@ -76,7 +76,7 @@ const neurospace: ProjectMeta = {
   // PAGE ONE = the comparison (her cover pick B1 carried into print): the
   // control room beside the variant, the difference on the seam. A 3840px
   // capture, baked to the 1800px plate rung.
-  spreadAssets: [{ slug: 'neurospace', name: 'compare' }],
+  spreadAssets: [{ slug: 'neurospace', name: 'compare-whole' }],
   // PAGE TWO, her composition (tried four ways on real renders): THE MATRIX
   // LEADS, cropped out of the Method drawer to the weights and nothing else
   // (measured off the capture), so the model itself is the page's first read:

@@ -45,8 +45,11 @@ const huddle: ProjectMeta = {
   // which is a close-up of the axonometric already filling the plate on the
   // facing page, so of the five it was the one that repeated rather than added.
   //
-  // The growth study has to open the page (it is the first beat of her order),
-  // so this lead stays at the top.
+  // THE SECTION OPENS THE PAGE (Emilie, 2026-12-27): the growth stills printed
+  // pale at that size, and the cut drawing is sharp on white and shows the
+  // program by color. The growth study moved to the head of the row, in the place
+  // of perspective-1, the courtyard render, so her order still reads: growth,
+  // panels, render.
   // ASSET RETOUCH (2026-08-18, ruled): the sheet's right-hand "information
   // output" column — two WASP data tables plus their "WASP | information
   // output" caption (caption ink starts at x 2015 of 2538) — is illegible at
@@ -57,10 +60,15 @@ const huddle: ProjectMeta = {
   // them gone the first ink in the kept region starts at row 60 of 1271, so
   // nothing crowds the trim any more. Site-plan middle panel and the left
   // bubble-diagram stay. Measured off frame 0 of studio2.gif.
-  bookLead: { slug: 'huddle', name: 'wasp-growth', corner: 'top-outer', crop: { top: 0.01, right: 0.21 } },
+  bookLead: {
+    slug: 'huddle',
+    name: 'section',
+    corner: 'top-outer',
+    caption: 'The aggregation cut open: the program inside each module, by color',
+  },
   bookRegister: [
+    { slug: 'huddle', name: 'wasp-growth', crop: { top: 0.01, right: 0.21 } },
     { slug: 'huddle', name: 'global-index' },
-    { slug: 'huddle', name: 'perspective-1' },
     { slug: 'huddle', name: 'perspective-2' },
   ],
   showcaseDraft: false, // spine signed by Emilie (G4, 2026-07-12)

@@ -1871,7 +1871,7 @@
         {
           "w": 1024,
           "file": "assets/projects/ballooning-market/exploded-layers-1024.webp",
-          "kb": 41
+          "kb": 40
         }
       ]
     },
@@ -2009,7 +2009,7 @@
     {
       "name": "plan-sketch",
       "role": "gallery",
-      "alt": "Market, flow and light in watercolour plan: the balloons carve pockets, a slow market loop, the bridge above",
+      "alt": "Market, flow and light in watercolor plan: the balloons carve pockets, a slow market loop, the bridge above",
       "aspect": 1.7778,
       "variants": [
         {
